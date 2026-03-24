@@ -1,0 +1,55 @@
+[
+  {
+    "id": "992b8541-58b4-49da-9ffd-43fa10dbf684",
+    "name": "karan",
+    "email": "karan@gamil.com",
+    "phone": "9879849999",
+    "password": null,
+    "provider": "phone",
+    "isProfileComplete": true,
+    "createdAt": "2026-03-20T10:41:34.291Z"
+  },
+  {
+    "id": "092806cb-7300-4dc9-895c-53202ea9ca8d",
+    "name": "Himanshu Bansal",
+    "email": "himanshu.bansal@atomise.com",
+    "phone": "",
+    "password": null,
+    "provider": "google",
+    "providerId": "101839044581521391674",
+    "isProfileComplete": false,
+    "createdAt": "2026-03-20T11:06:04.902Z"
+  },
+  {
+    "id": "cbced66a-adcb-404b-b942-16f10341bc46",
+    "name": "Himanshu Bansal",
+    "email": "himanshu02.bansal@gmail.com",
+    "phone": "",
+    "password": null,
+    "provider": "google",
+    "providerId": "101756583574295259472",
+    "isProfileComplete": false,
+    "createdAt": "2026-03-20T12:59:35.095Z"
+  },
+  {
+    "id": "83e5f1b3-a0ad-402a-bda5-c8643a0364b9",
+    "name": "himanshu",
+    "email": "himanshu04.bansalhfhjsks@gmail.com",
+    "phone": "8534888888",
+    "password": null,
+    "provider": "phone",
+    "isProfileComplete": true,
+    "createdAt": "2026-03-21T10:36:58.697Z"
+  },
+  {
+    "id": "1b89bc78-cab1-4598-9981-fdaaa98ac2ad",
+    "name": "HIMANSHU BANSAL",
+    "email": "himanshu04.bansal@gmail.com",
+    "phone": "",
+    "password": null,
+    "provider": "google",
+    "providerId": "100581690181346490834",
+    "isProfileComplete": false,
+    "createdAt": "2026-03-24T14:21:28.938Z"
+  }
+]

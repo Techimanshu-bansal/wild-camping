@@ -1,0 +1,5 @@
+{
+  "watch": ["server.js", "routes/", "middleware/"],
+  "ignore": ["data/", "admin/", "node_modules/", "*.css", "*.html"],
+  "ext": "js,json"
+}

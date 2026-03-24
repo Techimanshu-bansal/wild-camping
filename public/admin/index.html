@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WildCamp India — Admin Panel</title>
+  <link rel="stylesheet" href="admin.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fa-solid fa-campground"></i>
+        <span>WildCamp India</span>
+      </div>
+      <h2>Admin Portal</h2>
+      <p class="login-sub">Manage campsites, bookings and listings</p>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="lg-group">
+          <label><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="lg-email" value="admin@wildcampindia.com" required/>
+        </div>
+        <div class="lg-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="lg-pass" value="admin123" required/>
+            <button type="button" class="pwd-eye" onclick="togglePwd()"><i class="fa-solid fa-eye" id="pwd-icon"></i></button>
+          </div>
+        </div>
+        <p class="login-hint"><i class="fa-solid fa-circle-info"></i> Demo: admin@wildcampindia.com / admin123</p>
+        <div id="login-error" class="login-error hidden"></div>
+        <button type="submit" class="btn-login">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+    </div>
+    <div class="login-bg"></div>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div class="app-shell hidden" id="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-campground"></i>
+        <span>WildCamp</span>
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="navigateTo('dashboard', this)">
+          <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('campsites', this)">
+          <i class="fa-solid fa-campground"></i><span>Campsites</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('add-campsite', this)">
+          <i class="fa-solid fa-circle-plus"></i><span>Add Campsite</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('bookings', this)">
+          <i class="fa-solid fa-calendar-check"></i><span>Bookings</span>
+          <span class="nav-badge" id="pending-badge">0</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('inquiries', this)">
+          <i class="fa-solid fa-message"></i><span>Inquiries</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('settings', this)">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-info">
+          <div class="admin-avatar">AD</div>
+          <div>
+            <div class="admin-name">Admin</div>
+            <div class="admin-role">Super Admin</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="handleLogout()" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <div class="breadcrumb">
+            <i class="fa-solid fa-house"></i>
+            <span id="breadcrumb-text">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search campsites, bookings…" oninput="globalSearch(this.value)"/>
+          </div>
+          <button class="topbar-icon-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <a href="../index.html" target="_blank" class="topbar-icon-btn btn-view-site" title="View Live Site">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- ========== VIEWS ========== -->
+
+      <!-- DASHBOARD VIEW -->
+      <section class="view" id="view-dashboard">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Welcome back! Here's what's happening with WildCamp India.</p>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-campground"></i></div>
+            <div class="stat-info">
+              <div class="stat-num" id="ds-campsites">0</div>
+              <div class="stat-label">Total Campsites</div>
+            </div>
+            <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> Active</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-info">
+              <div class="stat-num" id="ds-bookings">0</div>
+              <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-info">
+              <div class="stat-num" id="ds-revenue">₹0</div>
+              <div class="stat-label">Total Revenue</div>
+            </div>
+            <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="stat-info">
+              <div class="stat-num" id="ds-pending">0</div>
+              <div class="stat-label">Pending Bookings</div>
+            </div>
+            <div class="stat-trend down"><i class="fa-solid fa-arrow-trend-down"></i> Needs attention</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Bookings</h3>
+              <button class="btn-link" onclick="navigateTo('bookings', null)">View All →</button>
+            </div>
+            <div id="recent-bookings-list"></div>
+          </div>
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-campground"></i> Campsite Status</h3>
+              <button class="btn-link" onclick="navigateTo('campsites', null)">Manage →</button>
+            </div>
+            <div id="campsite-status-list"></div>
+          </div>
+        </div>
+
+        <!-- Quick Add CTA -->
+        <div class="quick-add-cta">
+          <div>
+            <h3>Ready to add a new campsite?</h3>
+            <p>Publish a new campsite listing in minutes with our step-by-step form.</p>
+          </div>
+          <button class="btn-primary" onclick="navigateTo('add-campsite', null)">
+            <i class="fa-solid fa-circle-plus"></i> Add New Campsite
+          </button>
+        </div>
+      </section>
+
+      <!-- CAMPSITES LIST VIEW -->
+      <section class="view hidden" id="view-campsites">
+        <div class="page-header">
+          <div>
+            <h1>Campsites</h1>
+            <p>Manage all published and draft campsite listings.</p>
+          </div>
+          <button class="btn-primary" onclick="navigateTo('add-campsite', null)">
+            <i class="fa-solid fa-plus"></i> Add New
+          </button>
+        </div>
+
+        <div class="table-toolbar">
+          <input type="text" class="table-search" placeholder="🔍  Search campsites…" oninput="filterTable(this.value)"/>
+          <div class="toolbar-filters">
+            <select onchange="filterByType(this.value)">
+              <option value="all">All Types</option>
+              <option value="Basic">Basic</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Glamping">Glamping</option>
+            </select>
+            <select onchange="filterByStatus(this.value)">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table" id="campsites-table">
+            <thead>
+              <tr>
+                <th>Campsite</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Price / Night</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="campsites-tbody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="campsites-empty">
+            <i class="fa-solid fa-campground"></i>
+            <p>No campsites found. <button class="btn-link" onclick="navigateTo('add-campsite', null)">Add one now →</button></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADD / EDIT CAMPSITE VIEW -->
+      <section class="view hidden" id="view-add-campsite">
+        <div class="page-header">
+          <div>
+            <h1 id="form-view-title">Add New Campsite</h1>
+            <p id="form-view-sub">Fill in all details to publish a new listing.</p>
+          </div>
+          <button class="btn-secondary" onclick="navigateTo('campsites', null)">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+        </div>
+
+        <form id="campsite-form" onsubmit="saveCampsite(event)">
+          <input type="hidden" id="edit-id"/>
+
+          <!-- SECTION: Basic Info -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-circle-info"></i> Basic Information</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Campsite Name <span class="req">*</span></label>
+                <input type="text" id="f-name" placeholder="e.g. Alpine Base Camp" required/>
+              </div>
+              <div class="form-group">
+                <label>Type <span class="req">*</span></label>
+                <select id="f-type" required>
+                  <option value="">Select type…</option>
+                  <option>Basic</option>
+                  <option>Deluxe</option>
+                  <option>Luxury</option>
+                  <option>Glamping</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location / Village <span class="req">*</span></label>
+                <input type="text" id="f-location" placeholder="e.g. Old Manali, Manali" required/>
+              </div>
+              <div class="form-group">
+                <label>State <span class="req">*</span></label>
+                <select id="f-state" required>
+                  <option value="">Select state…</option>
+                  <option>Himachal Pradesh</option>
+                  <option>Uttarakhand</option>
+                  <option>Rajasthan</option>
+                  <option>Karnataka</option>
+                  <option>Kerala</option>
+                  <option>Goa</option>
+                  <option>Jammu & Kashmir</option>
+                  <option>Sikkim</option>
+                  <option>Arunachal Pradesh</option>
+                  <option>Maharashtra</option>
+                  <option>Madhya Pradesh</option>
+                  <option>Assam</option>
+                  <option>Meghalaya</option>
+                  <option>West Bengal</option>
+                  <option>Tamil Nadu</option>
+                  <option>Andhra Pradesh</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row three">
+              <div class="form-group">
+                <label>Price per Night (₹) <span class="req">*</span></label>
+                <input type="number" id="f-price" placeholder="2499" min="100" required/>
+              </div>
+              <div class="form-group">
+                <label>Capacity <span class="req">*</span></label>
+                <input type="text" id="f-capacity" placeholder="2 Campers"/>
+              </div>
+              <div class="form-group">
+                <label>Tent Size</label>
+                <input type="text" id="f-area" placeholder="22 m²"/>
+              </div>
+            </div>
+            <div class="form-row three">
+              <div class="form-group">
+                <label>Altitude</label>
+                <input type="text" id="f-altitude" placeholder="2,050 m"/>
+              </div>
+              <div class="form-group">
+                <label>Difficulty</label>
+                <select id="f-difficulty">
+                  <option value="">Select…</option>
+                  <option>Easy</option>
+                  <option>Moderate</option>
+                  <option>Challenging</option>
+                  <option>Expert</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Best Season</label>
+                <input type="text" id="f-season" placeholder="Oct–Jun"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nearest City / Distance</label>
+                <input type="text" id="f-nearest" placeholder="Manali (3 km)"/>
+              </div>
+              <div class="form-group">
+                <label>Rating (0–5)</label>
+                <input type="number" id="f-rating" placeholder="4.7" min="0" max="5" step="0.1"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION: Images & Media -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-image"></i> Images & Media</div>
+            <div class="form-group">
+              <label>Main Image URL <span class="req">*</span></label>
+              <div class="img-url-wrap">
+                <input type="url" id="f-image" placeholder="https://images.unsplash.com/…" oninput="previewImage(this.value)"/>
+                <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('f-image').focus()">
+                  <i class="fa-solid fa-link"></i> Paste URL
+                </button>
+              </div>
+              <div id="img-preview" class="img-preview hidden"></div>
+            </div>
+          </div>
+
+          <!-- SECTION: Description -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-align-left"></i> Description</div>
+            <div class="form-group">
+              <label>Full Description <span class="req">*</span></label>
+              <textarea id="f-description" rows="5" placeholder="Describe the campsite, landscape, experience, and what makes it special…" required></textarea>
+              <div class="char-count"><span id="desc-count">0</span> / 1000 characters</div>
+            </div>
+          </div>
+
+          <!-- SECTION: Inclusions -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-circle-check"></i> What's Included</div>
+            <p class="form-hint">Add each item that is included in the booking (meals, bonfire, activities, gear, etc.)</p>
+            <div id="included-items"></div>
+            <button type="button" class="btn-add-item" onclick="addIncludedItem()">
+              <i class="fa-solid fa-plus"></i> Add Item
+            </button>
+          </div>
+
+          <!-- SECTION: Activities -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-bolt"></i> Activities Available</div>
+            <p class="form-hint">Add activities guests can do at or near this campsite.</p>
+            <div id="activity-items"></div>
+            <button type="button" class="btn-add-item" onclick="addActivityItem()">
+              <i class="fa-solid fa-plus"></i> Add Activity
+            </button>
+          </div>
+
+          <!-- SECTION: Facilities -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-star-of-life"></i> Facilities</div>
+            <p class="form-hint">Select all facilities available at this campsite.</p>
+            <div class="facilities-checkboxes" id="facilities-checkboxes"></div>
+          </div>
+
+          <!-- SECTION: Weather, Tips, Policy -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-cloud-sun"></i> Weather, Tips & Policy</div>
+            <div class="form-group">
+              <label>Weather & Climate Note</label>
+              <input type="text" id="f-weather" placeholder="Daytime: 10–22°C · Nights: −2 to 8°C. Carry warm layers…"/>
+            </div>
+            <div class="form-group">
+              <label>Cancellation Policy</label>
+              <input type="text" id="f-cancel" placeholder="Free cancellation up to 48 hours before check-in."/>
+            </div>
+            <div class="form-group">
+              <label>Tips & What to Carry (one per line)</label>
+              <textarea id="f-tips" rows="4" placeholder="Carry warm clothes even in May–June&#10;Avoid heavy monsoon (Jul–Aug)&#10;Stay hydrated at altitude"></textarea>
+            </div>
+          </div>
+
+          <!-- SECTION: Status -->
+          <div class="form-card">
+            <div class="form-card-title"><i class="fa-solid fa-toggle-on"></i> Publish Settings</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Status</label>
+                <select id="f-status">
+                  <option value="active">Active (visible on site)</option>
+                  <option value="inactive">Inactive (hidden from site)</option>
+                  <option value="draft">Draft (work in progress)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Featured</label>
+                <select id="f-featured">
+                  <option value="no">No</option>
+                  <option value="yes">Yes – show on homepage</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="resetForm()">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+            <button type="submit" class="btn-primary btn-save">
+              <i class="fa-solid fa-floppy-disk"></i> <span id="save-btn-text">Save & Publish</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- BOOKINGS VIEW -->
+      <section class="view hidden" id="view-bookings">
+        <div class="page-header">
+          <div>
+            <h1>Bookings</h1>
+            <p>View and manage all campsite booking requests.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <select class="filter-select" onchange="filterBookings(this.value)">
+              <option value="all">All Bookings</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="btn-secondary btn-sm" onclick="exportBookingsCSV()">
+              <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table" id="bookings-table">
+            <thead>
+              <tr>
+                <th>Ref #</th>
+                <th>Guest</th>
+                <th>Campsite</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Guests</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="bookings-empty">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <p>No bookings yet. They will appear here when campers book.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INQUIRIES VIEW -->
+      <section class="view hidden" id="view-inquiries">
+        <div class="page-header">
+          <h1>Inquiries</h1>
+          <p>Messages and contact form submissions from campers.</p>
+        </div>
+        <div class="empty-state">
+          <i class="fa-solid fa-message"></i>
+          <h3>No Inquiries Yet</h3>
+          <p>When campers send you a message, they'll appear here.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view hidden" id="view-settings">
+        <div class="page-header">
+          <h1>Settings</h1>
+          <p>Manage your admin account and site preferences.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-title"><i class="fa-solid fa-user-gear"></i> Admin Profile</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" value="Admin" id="s-name"/>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" value="admin@wildcampindia.com" id="s-email"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" placeholder="Leave blank to keep current"/>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" placeholder="Repeat new password"/>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:8px" onclick="showToast('Profile saved!','success')">
+            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+          </button>
+        </div>
+
+        <div class="form-card" style="margin-top:24px">
+          <div class="form-card-title"><i class="fa-solid fa-trash-can"></i> Danger Zone</div>
+          <p style="font-size:0.9rem;color:#777;margin-bottom:16px">Clearing data will remove all bookings and campsite data from local storage.</p>
+          <button class="btn-danger" onclick="clearAllData()">
+            <i class="fa-solid fa-trash-can"></i> Clear All Local Data
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="admin-toast" id="admin-toast"></div>
+
+  <!-- ===== CONFIRM MODAL ===== -->
+  <div class="confirm-overlay hidden" id="confirm-overlay">
+    <div class="confirm-box">
+      <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p id="confirm-msg">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-danger" id="confirm-ok" onclick="closeConfirm()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOOKING DETAIL MODAL ===== -->
+  <div class="confirm-overlay hidden" id="booking-detail-overlay">
+    <div class="confirm-box booking-detail-box">
+      <button class="modal-x" onclick="closeBookingDetail()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="booking-detail-inner"></div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

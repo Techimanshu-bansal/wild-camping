@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camp Details - WildCamp India</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f8faf9; font-family: 'Inter', sans-serif; }
+    /* Keyframe animations mimicking React App */
+    @keyframes cdpFadeUp  { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:translateY(0) } }
+    @keyframes cdpSlideIn { from { opacity:0; transform:translateX(-28px) } to { opacity:1; transform:translateX(0) } }
+    @keyframes cdpZoomIn  { from { opacity:0; transform:scale(.9) } to { opacity:1; transform:scale(1) } }
+    @keyframes cdpHero    { from { opacity:0; transform:translateY(48px) } to { opacity:1; transform:translateY(0) } }
+    .cdp-tab:hover   { transform:translateY(-2px) !important; }
+    .cdp-fac:hover   { transform:translateY(-6px) !important; box-shadow:0 12px 32px rgba(0,0,0,.13) !important; }
+    .cdp-act:hover   { transform:scale(1.07) !important; }
+    .cdp-stat:hover  { transform:translateY(-3px) !important; box-shadow:0 6px 20px rgba(0,0,0,.1) !important; }
+    .cdp-bookbtn:hover { transform:scale(1.04) !important; box-shadow:0 8px 24px rgba(45,106,79,.45) !important; }
+    .cdp-incl:hover  { transform:translateX(4px) !important; }
+    #root { padding-bottom: 90px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" style="background: rgba(26, 71, 49, 0.95);">
+    <div class="nav-brand" style="cursor: pointer;" onclick="window.location.href='/'">
+      <i class="fa-solid fa-campground"></i>
+      <span>WildCamp India</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#rooms">Campsites</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-nav" onclick="window.location.href='/'">Back</button>
+    </div>
+  </nav>
+
+  <div id="root">
+    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 40px; color: #2d6a4f;"></i>
+    </div>
+  </div>
+
+  <script src="/details.js"></script>
+</body>
+</html>
