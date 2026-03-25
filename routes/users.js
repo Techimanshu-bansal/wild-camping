@@ -1,4 +1,4 @@
-﻿// ======================================================
+// ======================================================
 //  routes/users.js  — Phone OTP auth + OAuth + Profile
 // ======================================================
 const express  = require('express');
@@ -89,6 +89,17 @@ async function findOrCreateOAuthUser(provider, providerId, profile) {
   let isNew   = false;
 
   let user = users.find(u => u.provider === provider && u.providerId === providerId);
+
+  if (user && !user.isProfileComplete && profile.email) {
+    const completeUser = users.find(u => u.id !== user.id && u.email && u.email.toLowerCase() === profile.email.toLowerCase() && u.isProfileComplete);
+    if (completeUser) {
+      completeUser.provider = provider;
+      completeUser.providerId = providerId;
+      users.splice(users.indexOf(user), 1);
+      user = completeUser;
+      writeUsers(users);
+    }
+  }
 
   if (!user && profile.email) {
     user = users.find(u => u.email && u.email.toLowerCase() === profile.email.toLowerCase());
@@ -188,11 +199,28 @@ router.put('/profile', (req, res) => {
 
   const userId = activeSessions.get(token);
   const users  = readUsers();
-  const idx    = users.findIndex(u => u.id === userId);
+  let idx      = users.findIndex(u => u.id === userId);
   if (idx === -1) return res.status(404).json({ error: 'User not found.' });
 
   const { name, email, phone, otp } = req.body;
   if (!name || !name.trim()) return res.status(400).json({ error: 'Name is required.' });
+
+  const targetEmail = (email || '').trim().toLowerCase();
+  if (targetEmail) {
+    const existingWithEmail = users.find(u => u.email && u.email.toLowerCase() === targetEmail && u.id !== userId);
+    if (existingWithEmail) {
+      if (existingWithEmail.isProfileComplete) {
+        return res.status(400).json({ error: 'This email is already linked to another complete account.' });
+      } else {
+        if (existingWithEmail.provider && existingWithEmail.providerId) {
+          users[idx].provider = existingWithEmail.provider;
+          users[idx].providerId = existingWithEmail.providerId;
+        }
+        users.splice(users.indexOf(existingWithEmail), 1);
+        idx = users.findIndex(u => u.id === userId);
+      }
+    }
+  }
 
   // If phone is being added (OAuth user completing profile), verify OTP
   if (phone) {
@@ -207,7 +235,14 @@ router.put('/profile', (req, res) => {
 
     // Make sure this phone isn't already used by another account
     const duplicate = users.find(u => u.phone === clean && u.id !== userId);
-    if (duplicate) return res.status(400).json({ error: 'This mobile number is already linked to another account.' });
+    if (duplicate) {
+      if (duplicate.isProfileComplete) {
+        return res.status(400).json({ error: 'This mobile number is already linked to another account.' });
+      } else {
+        users.splice(users.indexOf(duplicate), 1);
+        idx = users.findIndex(u => u.id === userId);
+      }
+    }
 
     otpStore.delete(clean);
     users[idx].phone = clean;

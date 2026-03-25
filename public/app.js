@@ -515,30 +515,179 @@ setInterval(() => {
   animate();
 })();
 
+// ===== AUTH & OTP HANDLERS =====
+let currentPhone = '';
+let loginToken = '';
+
+async function handleSendOtp(e) {
+  e.preventDefault();
+  const phone = document.getElementById('login-phone').value.replace(/\D/g, '');
+  if (phone.length !== 10) return showToast('⚠️ Enter a valid 10-digit mobile number.');
+  document.getElementById('btn-send-otp').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  try {
+    const res = await fetch('/api/users/otp/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone })
+    });
+    const data = await res.json();
+    document.getElementById('btn-send-otp').innerText = 'Send OTP';
+    if (!res.ok) return showToast('⚠️ ' + data.error);
+    
+    currentPhone = phone;
+    document.getElementById('display-phone').innerText = '+91 ' + phone;
+    document.getElementById('login-step-phone').style.display = 'none';
+    document.getElementById('login-step-otp').style.display = 'block';
+    if (data.devOtp) {
+      document.getElementById('dev-otp-box').style.display = 'flex';
+      document.getElementById('dev-otp-val').innerText = data.devOtp;
+    }
+  } catch (err) {
+    document.getElementById('btn-send-otp').innerText = 'Send OTP';
+    showToast('⚠️ Could not connect to server.');
+  }
+}
+
+function changePhoneNumber() {
+  document.getElementById('login-step-otp').style.display = 'none';
+  document.getElementById('login-step-phone').style.display = 'block';
+  document.getElementById('login-otp').value = '';
+  document.getElementById('dev-otp-box').style.display = 'none';
+}
+
+async function handleVerifyOtp(e) {
+  e.preventDefault();
+  const otp = document.getElementById('login-otp').value.replace(/\D/g, '');
+  if (otp.length !== 6) return showToast('⚠️ Enter the 6-digit OTP.');
+  document.getElementById('btn-verify-otp').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  try {
+    const res = await fetch('/api/users/otp/verify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: currentPhone, otp })
+    });
+    const data = await res.json();
+    document.getElementById('btn-verify-otp').innerText = 'Verify & Sign In';
+    if (!res.ok) return showToast('⚠️ ' + data.error);
+    
+    loginToken = data.token;
+    localStorage.setItem('user_token', loginToken);
+    
+    closeModal('login-modal');
+    
+    if (data.isNewUser || !data.user.isProfileComplete) {
+      document.getElementById('profile-name').value = data.user.name || '';
+      document.getElementById('profile-email').value = data.user.email || '';
+      document.getElementById('profile-phone-group').style.display = 'none';
+      document.getElementById('profile-otp-group').style.display = 'none';
+      openModal('profile-modal');
+    } else {
+      finalizeSignIn(data.user.name || 'Camper');
+    }
+  } catch (err) {
+    document.getElementById('btn-verify-otp').innerText = 'Verify & Sign In';
+    showToast('⚠️ Could not connect to server.');
+  }
+}
+
+let profileNeedsPhone = false;
+
+async function handleCompleteProfile(e) {
+  e.preventDefault();
+  const name = document.getElementById('profile-name').value.trim();
+  const email = document.getElementById('profile-email').value.trim();
+  
+  if (!name) return showToast('⚠️ Full Name is required.');
+  
+  const payload = { name, email };
+  
+  if (profileNeedsPhone) {
+    const phone = document.getElementById('profile-phone').value.replace(/\D/g, '');
+    const otp = document.getElementById('profile-otp').value.replace(/\D/g, '');
+    if (phone.length !== 10) return showToast('⚠️ Enter a valid 10-digit mobile number.');
+    if (otp.length !== 6) return showToast('⚠️ Enter the 6-digit OTP to verify your phone.');
+    payload.phone = phone;
+    payload.otp = otp;
+  }
+  
+  document.getElementById('btn-save-profile').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  try {
+    const res = await fetch('/api/users/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'x-user-token': localStorage.getItem('user_token') },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    document.getElementById('btn-save-profile').innerText = 'Save & Continue';
+    if (!res.ok) return showToast('⚠️ ' + data.error);
+    
+    closeModal('profile-modal');
+    finalizeSignIn(data.user.name);
+  } catch (err) {
+    document.getElementById('btn-save-profile').innerText = 'Save & Continue';
+    showToast('⚠️ Could not connect to server.');
+  }
+}
+
+async function handleProfileSendOtp() {
+  const phone = document.getElementById('profile-phone').value.replace(/\D/g, '');
+  if (phone.length !== 10) return showToast('⚠️ Enter a valid 10-digit mobile number.');
+  document.getElementById('btn-profile-send-otp').innerText = '...';
+  try {
+    const res = await fetch('/api/users/otp/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone })
+    });
+    const data = await res.json();
+    document.getElementById('btn-profile-send-otp').innerText = 'Sent!';
+    setTimeout(() => document.getElementById('btn-profile-send-otp').innerText = 'Resend', 2000);
+    if (!res.ok) return showToast('⚠️ ' + data.error);
+    if (data.devOtp) {
+      document.getElementById('profile-otp').value = data.devOtp; // Auto-fill for dev
+    } else {
+      showToast('OTP sent securely via SMS.');
+    }
+  } catch (err) {
+    document.getElementById('btn-profile-send-otp').innerText = 'Send OTP';
+    showToast('⚠️ Could not connect to server.');
+  }
+}
+
+function finalizeSignIn(name) {
+  localStorage.setItem('user_name', name);
+  showToast(`✅ Welcome, ${name} 🏕️`);
+  const authBtn = document.querySelector('.btn-nav:not(.drawer-signin)');
+  if (authBtn) {
+    authBtn.innerHTML = `<i class="fa-solid fa-user"></i> ${name}`;
+    authBtn.onclick = () => openModal('logout-modal');
+  }
+}
+
 // ===== OAUTH CALLBACK HANDLER =====
 window.addEventListener('load', () => {
   const params = new URLSearchParams(window.location.search);
   const token = params.get('token');
   const error = params.get('oauth_error');
-  const name = params.get('name') || 'Camper';
+  const name = params.get('name') || '';
+  const email = params.get('email') || '';
+  const phone = params.get('phone') || '';
+  const isNewUser = params.get('isNewUser') === '1';
+  const isProfileComplete = params.get('isProfileComplete') === '1';
 
   if (token) {
-    // 1. Save the token for API requests
     localStorage.setItem('user_token', token);
-    localStorage.setItem('user_name', name);
-    
-    // 2. Clean up the URL so the token doesn't stay visible
     window.history.replaceState({}, document.title, '/');
     
-    // 3. Show success
-    showToast(`✅ Signed in successfully as ${name}`);
-    console.log('Backend OAuth Sign-In successful for:', name);
-    
-    // UI Update - change top right button
-    const authBtn = document.querySelector('.btn-nav:not(.drawer-signin)');
-    if (authBtn) {
-      authBtn.innerHTML = `<i class="fa-solid fa-user"></i> ${name}`;
-      authBtn.onclick = () => openModal('logout-modal');
+    if (isNewUser || !isProfileComplete || !phone) {
+      // Open profile modal
+      document.getElementById('profile-name').value = name;
+      document.getElementById('profile-email').value = email;
+      if (!phone) {
+        profileNeedsPhone = true;
+        document.getElementById('profile-phone-group').style.display = 'block';
+        document.getElementById('profile-otp-group').style.display = 'block';
+      }
+      openModal('profile-modal');
+    } else {
+      finalizeSignIn(name);
     }
   } else if (error) {
     window.history.replaceState({}, document.title, '/');
@@ -548,17 +697,16 @@ window.addEventListener('load', () => {
     const savedToken = localStorage.getItem('user_token');
     const savedName = localStorage.getItem('user_name');
     if (savedToken && savedName) {
-      const authBtn = document.querySelector('.btn-nav:not(.drawer-signin)');
-      if (authBtn) {
-        authBtn.innerHTML = `<i class="fa-solid fa-user"></i> ${savedName}`;
-        authBtn.onclick = () => openModal('logout-modal');
-      }
+      finalizeSignIn(savedName);
     }
   }
 });
 
 // ===== SIGNOUT FUNCTION =====
 window.performSignOut = () => {
+  try {
+    fetch('/api/users/logout', { method: 'POST', headers: { 'x-user-token': localStorage.getItem('user_token') } });
+  } catch(e) {}
   localStorage.removeItem('user_token');
   localStorage.removeItem('user_name');
   closeModal('logout-modal');

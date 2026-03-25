@@ -299,32 +299,100 @@
 
   <!-- ===== LOGIN MODAL ===== -->
   <div class="modal-overlay" id="login-modal">
-    <div class="modal">
+    <div class="modal" id="login-modal-inner">
       <button class="modal-close" onclick="closeModal('login-modal')"><i class="fa-solid fa-xmark"></i></button>
-      <div class="modal-header">
-        <i class="fa-solid fa-user-circle"></i>
-        <h2>Sign In</h2>
+      
+      <!-- STEP 1: Phone -->
+      <div id="login-step-phone">
+        <div class="modal-header">
+          <i class="fa-solid fa-campground"></i>
+          <h2>Welcome to WildCamp</h2>
+        </div>
+        <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 24px;">Sign in to book your next adventure</p>
+        
+        <form onsubmit="handleSendOtp(event)">
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <div style="display: flex; gap: 8px;">
+              <span style="padding: 12px 14px; background: #f3f4f6; border: 1.5px solid #e5e7eb; border-radius: 8px; color: #374151; font-weight: 600; font-size: 14px;">🇮🇳 +91</span>
+              <input type="tel" id="login-phone" placeholder="10-digit mobile number" maxlength="10" required style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px; outline: none;"/>
+            </div>
+          </div>
+          <button type="submit" class="btn-confirm" id="btn-send-otp">Send OTP</button>
+          
+          <div class="divider"><span>or sign in with</span></div>
+          <div class="google-btn-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/api/users/auth/google" class="btn-google" style="margin-bottom: 0;">
+              <i class="fa-brands fa-google" style="margin-right:8px; color:#ea4335"></i> Sign in with Google
+            </a>
+            <a href="/api/users/auth/facebook" class="btn-google" style="color:#fff; background-color:#1877f2; border:none; margin-bottom: 0;">
+              <i class="fa-brands fa-facebook" style="margin-right:8px;"></i> Sign in with Facebook
+            </a>
+          </div>
+        </form>
       </div>
-      <form onsubmit="event.preventDefault(); closeModal('login-modal')">
+
+      <!-- STEP 2: OTP -->
+      <div id="login-step-otp" style="display: none;">
+        <div class="modal-header">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h2>Enter OTP</h2>
+        </div>
+        <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 4px;">Sent to <strong id="display-phone"></strong></p>
+        <p style="text-align: center; margin-bottom: 20px;">
+          <button type="button" onclick="changePhoneNumber()" style="background: none; border: none; color: #2d6a4f; cursor: pointer; font-size: 13px; text-decoration: underline;">Change number</button>
+        </p>
+        <div id="dev-otp-box" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-flask" style="color: #16a34a; font-size: 14px;"></i>
+          <span style="font-size: 13px; color: #15803d;"><strong>Dev OTP:</strong> <span id="dev-otp-val" style="font-family: monospace; font-size: 20px; letter-spacing: 6px; font-weight: 700;"></span></span>
+        </div>
+        <form onsubmit="handleVerifyOtp(event)">
+          <div class="form-group">
+            <label>6-Digit OTP</label>
+            <input type="text" id="login-otp" inputmode="numeric" placeholder="● ● ● ● ● ●" maxlength="6" required style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 26px; letter-spacing: 10px; text-align: center; font-weight: 700; outline: none;"/>
+          </div>
+          <button type="submit" class="btn-confirm" id="btn-verify-otp">Verify & Sign In</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== PROFILE COMPLETION MODAL ===== -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <i class="fa-solid fa-user-pen"></i>
+        <h2>Complete Your Profile</h2>
+      </div>
+      <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 24px;" id="profile-subtitle">Just a few more details to continue</p>
+      
+      <form onsubmit="handleCompleteProfile(event)">
+        <div class="form-group">
+          <label>Full Name <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="profile-name" placeholder="e.g. Rahul Sharma" required style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
+        </div>
         <div class="form-group">
           <label>Email Address</label>
-          <input type="email" placeholder="you@example.com" required/>
+          <input type="email" id="profile-email" placeholder="you@example.com" style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
         </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" placeholder="••••••••" required/>
+        <div class="form-group" id="profile-phone-group" style="display: none;">
+          <label>Mobile Number <span style="color: #ef4444;">*</span></label>
+          <div style="display: flex; gap: 8px;">
+            <span style="padding: 12px 14px; background: #f3f4f6; border: 1.5px solid #e5e7eb; border-radius: 8px; color: #374151; font-weight: 600; font-size: 14px;">🇮🇳 +91</span>
+            <input type="tel" id="profile-phone" placeholder="10-digit mobile number" maxlength="10" style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
+          </div>
         </div>
-        <button type="submit" class="btn-confirm">Sign In</button>
-        
-        <div class="divider"><span>or sign in with</span></div>
-        <div class="google-btn-wrapper">
-          <a href="/api/users/auth/google" class="btn-google">
-            <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/><path d="M1 1h22v22H1z" fill="none"/></svg>
-            Sign in with Google
-          </a>
+        <div class="form-group" id="profile-otp-group" style="display: none;">
+          <label>6-Digit OTP <span style="color: #ef4444;">*</span></label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="profile-otp" placeholder="Enter OTP" maxlength="6" style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px; letter-spacing: 5px; text-align: center; font-weight: 700;"/>
+            <button type="button" class="btn-hero-secondary" style="padding: 0 16px; border-radius: 8px; font-size: 13px;" onclick="handleProfileSendOtp()" id="btn-profile-send-otp">Send OTP</button>
+          </div>
         </div>
-        
-        <p class="form-footer">Don't have an account? <a href="#">Register here</a></p>
+
+        <button type="submit" class="btn-confirm" id="btn-save-profile">Save & Continue</button>
+        <button type="button" onclick="performSignOut()" style="width: 100%; margin-top: 14px; padding: 10px; background: none; border: none; color: #9ca3af; font-size: 13px; cursor: pointer;">Sign out and go back</button>
       </form>
     </div>
   </div>
