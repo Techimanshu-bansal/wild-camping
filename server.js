@@ -13,6 +13,7 @@ const campsitesRouter = require('./routes/campsites');
 const bookingsRouter  = require('./routes/bookings');
 const authRouter      = require('./routes/auth');
 const usersRouter     = require('./routes/users');
+const hostsRouter     = require('./routes/hosts');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -46,6 +47,7 @@ app.use('/api/campsites', campsitesRouter);
 app.use('/api/bookings',  bookingsRouter);
 app.use('/api/auth',      authRouter);
 app.use('/api/users',     usersRouter);
+app.use('/api/hosts',     hostsRouter);
 
 // ===== HEALTH CHECK =====
 app.get('/api/health', (req, res) => {
@@ -54,6 +56,25 @@ app.get('/api/health', (req, res) => {
     message:   'WildCamp India API is running 🏕️',
     timestamp: new Date().toISOString(),
   });
+});
+
+// ===== GOOGLE PLACES AUTOCOMPLETE PROXY =====
+app.post('/api/places/autocomplete', async (req, res) => {
+  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+  if (!apiKey) return res.status(500).json({ error: 'Places API key not configured' });
+  const { input } = req.body;
+  if (!input || input.length < 2) return res.json({ suggestions: [] });
+  try {
+    const response = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey },
+      body: JSON.stringify({ input, includedRegionCodes: ['in'], languageCode: 'en' }),
+    });
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: 'Places API request failed' });
+  }
 });
 
 // ===== CATCH-ALL & DETAILS PAGE =====

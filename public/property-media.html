@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Photos And Videos - Property Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43700",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cd4700",
+                        "primary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#380d00",
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5a4138",
+                        "outline": "#8f7066",
+                        "outline-variant": "#e3bfb2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#005ab7",
+                        "tertiary-fixed": "#d7e2ff",
+                        "success": "#2e7d32",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+        
+        .upload-zone {
+            transition: all 0.2s ease-in-out;
+        }
+        .upload-zone.dragover {
+            background-color: #ffdbcf;
+            border-color: #a43700;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top App Bar -->
+    <header class="bg-[#f9f9f9] dark:bg-slate-950 docked full-width top-0 sticky z-40 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/property-tents.html'" class="text-primary hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-bold tracking-tight text-lg text-on-surface">Photos & Videos</h1>
+            </div>
+            <div class="text-xl font-bold text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-32 max-w-4xl mx-auto">
+        <!-- Desktop Tabs Step Indicator -->
+        <div class="px-6 py-4 overflow-x-auto hide-scrollbar hidden md:block border-b border-surface-container-high">
+            <div class="flex items-center gap-6 text-sm font-semibold min-w-max">
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Basic Info
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Location
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Amenities
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Tents
+                </div>
+                <div class="flex items-center gap-2 text-primary border-b-2 border-primary pb-1">
+                    <span class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center text-xs">5</span> Photos And Videos
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">6</span> Policies
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">7</span> Finance & Legal
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-8">
+            <h2 class="font-headline text-3xl font-extrabold tracking-tight mb-2 text-primary">Photos and Videos</h2>
+            <p class="text-on-surface-variant text-sm mb-8">Properties with exceptional photos get up to 30% more bookings! Include exterior shots, tents, and prominent amenities.</p>
+
+            <div class="space-y-10">
+                
+                <!-- Photos Section -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-tertiary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                                <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                            </span>
+                            <h3 class="text-xl font-bold font-headline text-on-surface">Property Photos</h3>
+                        </div>
+                        <span class="text-sm font-bold text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">0 Added</span>
+                    </div>
+                    
+                    <p class="text-sm text-on-surface-variant mb-6">Upload high-resolution images. First photo becomes your main property image.</p>
+                    
+                    <!-- Photos Drag & Drop Zone -->
+                    <div id="photo-upload-zone" class="upload-zone relative border-2 border-dashed border-outline-variant/60 rounded-xl bg-surface-container-low p-10 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container hover:border-primary/50 text-center">
+                        <input type="file" id="photo-file-input" multiple accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div class="bg-white p-4 rounded-full shadow-sm mb-4 border border-outline-variant/30">
+                            <span class="material-symbols-outlined text-4xl text-primary">add_photo_alternate</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-on-surface mb-1">Click or drag photos here</h4>
+                        <p class="text-xs text-on-surface-variant/70">JPG, PNG formatting.</p>
+                        <div class="mt-4 bg-primary/10 text-primary border border-primary/20 px-4 py-2 rounded-lg inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">info</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Max size 30 MB per photo</span>
+                        </div>
+                    </div>
+
+                    <!-- Photo Preview Grid -->
+                    <div id="photo-preview-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 hidden">
+                        <!-- Javascript will append previews here -->
+                    </div>
+                </section>
+
+                <hr class="border-surface-container-high">
+
+                <!-- Videos Section -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-[#d14b1a] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                                <span class="material-symbols-outlined text-[18px]">videocam</span>
+                            </span>
+                            <h3 class="text-xl font-bold font-headline text-on-surface">Property Videos</h3>
+                        </div>
+                        <span class="text-sm font-bold text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">0 Added</span>
+                    </div>
+                    
+                    <p class="text-sm text-on-surface-variant mb-6">Uploading a property tour significantly builds trust with guests.</p>
+                    
+                    <!-- Videos Drag & Drop Zone -->
+                    <div id="video-upload-zone" class="upload-zone relative border-2 border-dashed border-outline-variant/60 rounded-xl bg-surface-container-low p-10 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container hover:border-primary/50 text-center">
+                        <input type="file" id="video-file-input" multiple accept="video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div class="bg-white p-4 rounded-full shadow-sm mb-4 border border-outline-variant/30">
+                            <span class="material-symbols-outlined text-4xl text-[#d14b1a]">video_library</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-on-surface mb-1">Click or drag videos here</h4>
+                        <p class="text-xs text-on-surface-variant/70">MP4, MOV formatting.</p>
+                        <div class="mt-4 bg-[#d14b1a]/10 text-[#a43700] border border-[#a43700]/20 px-4 py-2 rounded-lg inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">info</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">No size limit restrictions</span>
+                        </div>
+                    </div>
+
+                    <!-- Video Preview Grid -->
+                    <div id="video-preview-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 hidden">
+                        <!-- Javascript will append previews here -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 z-40">
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+            <button onclick="window.location.href='/property-tents.html'" class="text-primary font-bold text-sm flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-xl transition-colors">
+                <span class="material-symbols-outlined text-lg">west</span> Previous
+            </button>
+            <div class="flex gap-4">
+                <button class="text-on-surface-variant font-bold text-sm px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+                <button onclick="saveMediaAndContinue()" class="bg-gradient-to-br from-primary to-primary-container hover:from-primary-container hover:to-primary text-white font-bold text-sm flex items-center gap-2 px-8 py-2.5 rounded shadow-sm transition-all focus:scale-95">
+                    Save And Continue <span class="material-symbols-outlined text-lg">east</span>
+                </button>
+                <script>
+                function saveMediaAndContinue() {
+                    const photoCount = document.querySelectorAll('#photo-preview-grid > div').length;
+                    const videoCount = document.querySelectorAll('#video-preview-grid > div').length;
+                    localStorage.setItem('wci_step_media', JSON.stringify({ photoCount, videoCount }));
+                    window.location.href = '/property-policies.html';
+                }
+                </script>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DRAG AND DROP UI EFFECTS REPEATED FOR BOTH ZONES
+        ['photo', 'video'].forEach(type => {
+            const uploadZone = document.getElementById(`${type}-upload-zone`);
+            const fileInput = document.getElementById(`${type}-file-input`);
+            const previewGrid = document.getElementById(`${type}-preview-grid`);
+
+            // Highlight drag area
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    uploadZone.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    uploadZone.classList.remove('dragover');
+                }, false);
+            });
+
+            // Handle dropped files
+            uploadZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files, type);
+            });
+
+            // Handle clicked files
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files, type);
+            });
+        });
+
+        function handleFiles(files, type) {
+            const previewGrid = document.getElementById(`${type}-preview-grid`);
+            if(files.length > 0) previewGrid.classList.remove('hidden');
+
+            [...files].forEach(file => {
+                // Mock validations
+                if(type === 'photo' && file.size > 30 * 1024 * 1024) {
+                    alert(`File ${file.name} exceeds 30MB limit and will not be uploaded.`);
+                    return;
+                }
+
+                // Create a mock card
+                const card = document.createElement('div');
+                card.className = "relative bg-surface border border-outline-variant/40 rounded-xl overflow-hidden shadow-sm flex flex-col group h-40";
+                
+                // If it's an image we could use FileReader to show it, let's do a basic one
+                if (type === 'photo' && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        card.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                <button onclick="this.parentElement.parentElement.remove()" class="bg-white/20 hover:bg-white text-white hover:text-error rounded-full p-2 backdrop-blur-sm transition-colors">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-2 left-2 right-2 flex items-center bg-black/70 backdrop-blur-md rounded px-2 py-1">
+                                <span class="text-[10px] text-white truncate w-full">${file.name}</span>
+                            </div>
+                        `;
+                    }
+                    reader.readAsDataURL(file);
+                } else if (type === 'video' && file.type.startsWith('video/')) {
+                    // For video just show an icon generic mockup
+                    card.innerHTML = `
+                        <div class="w-full h-full flex items-center justify-center bg-surface-container-high relative">
+                            <span class="material-symbols-outlined text-4xl text-outline-variant">smart_display</span>
+                            <div class="absolute bottom-2 left-2 right-2 flex items-center bg-black/70 backdrop-blur-md rounded px-2 py-1">
+                                <span class="material-symbols-outlined text-white text-[12px] mr-1">videocam</span>
+                                <span class="text-[10px] text-white truncate w-full">${file.name}</span>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                <button onclick="this.parentElement.parentElement.remove()" class="bg-white/20 hover:bg-white text-white hover:text-error rounded-full p-2 backdrop-blur-sm transition-colors">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                previewGrid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In | WildCamp India</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f8fafc; margin: 0; padding: 0; display: flex; height: 100vh; overflow: hidden; font-family: 'Inter', sans-serif; }
+    
+    /* Split Pane Layout */
+    .left-pane { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 60px; color: white; background: url('https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1600') center/cover; }
+    .left-pane::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(16, 185, 129, 0.75), rgba(6, 78, 59, 0.95)); mix-blend-mode: multiply; }
+    .left-pane-content { position: relative; z-index: 10; max-width: 600px; }
+    
+    .brand-logo { font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; margin-bottom: auto; position: relative; z-index: 10; cursor: pointer; }
+    
+    .right-pane { width: 500px; background: white; padding: 50px 60px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.05); }
+    @media (max-width: 900px) {
+      .left-pane { display: none; }
+      .right-pane { width: 100%; padding: 40px 30px; }
+    }
+    
+    .auth-header { margin-bottom: 30px; }
+    .auth-title { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .auth-subtitle { color: #64748b; font-size: 15px; }
+    
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; font-weight: 600; font-size: 14px; color: #334155; margin-bottom: 8px; }
+    .input-wrapper { display: flex; border: 1.5px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: white; transition: 0.2s; }
+    .input-wrapper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    .input-prefix { padding: 14px; background: #f8fafc; color: #475569; font-weight: 600; font-size: 15px; border-right: 1px solid #e5e7eb; }
+    .input-field { flex: 1; padding: 14px; border: none; outline: none; font-size: 15px; font-family: inherit; }
+    
+    .btn-auth { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+    .btn-auth:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+    
+    .divider { display: flex; align-items: center; text-align: center; margin: 30px 0; color: #94a3b8; font-size: 14px; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #e2e8f0; }
+    .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
+    
+    .btn-social { width: 100%; padding: 14px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; font-weight: 600; color: #334155; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; margin-bottom: 12px; text-decoration: none; }
+    .btn-social:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-social.fb { background: #1877f2; color: white; border-color: #1877f2; }
+    .btn-social.fb:hover { background: #166fe5; }
+    
+    .otp-input { text-align: center; font-size: 24px; letter-spacing: 12px; font-weight: 700; }
+    
+    .back-btn { background: none; border: none; color: var(--primary); font-size: 14px; font-weight: 600; cursor: pointer; padding: 0; margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
+    .back-btn:hover { text-decoration: underline; }
+    
+    /* Status Box */
+    .dev-otp-box { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-bottom: 20px; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="left-pane">
+    <a href="/" class="brand-logo">
+      <i class="fa-solid fa-campground"></i> WildCamp India
+    </a>
+    
+    <div class="left-pane-content">
+      <h1 style="font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 24px;">Escape to the <br>Unexpected</h1>
+      <p style="font-size: 1.25rem; font-weight: 400; opacity: 0.9; line-height: 1.6;">Join our community of over 100,000 explorers. Book incredible campsites, treehouses, and glamping resorts across India directly from verified hosts.</p>
+    </div>
+  </div>
+
+  <div class="right-pane">
+    
+    <!-- Phone Step -->
+    <div id="step-phone">
+      <div class="auth-header">
+        <h2 class="auth-title">Welcome Guest</h2>
+        <p class="auth-subtitle">Login or Create an Account to continue</p>
+      </div>
+
+      <form onsubmit="handleSendOtp(event)">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <div class="input-wrapper">
+            <div class="input-prefix">🇮🇳 +91</div>
+            <input type="tel" id="login-phone" class="input-field" placeholder="10-digit mobile number" maxlength="10" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-auth" id="btn-send-otp">Proceed Securely</button>
+      </form>
+
+      <div class="divider">Or continue with</div>
+
+      <a href="/api/users/auth/google" class="btn-social">
+        <i class="fa-brands fa-google" style="color: #ea4335; font-size: 18px;"></i> Sign in with Google
+      </a>
+      <a href="/api/users/auth/facebook" class="btn-social fb">
+        <i class="fa-brands fa-facebook-f" style="font-size: 18px;"></i> Sign in with Facebook
+      </a>
+    </div>
+
+    <!-- OTP Step -->
+    <div id="step-otp" style="display: none;">
+      <button class="back-btn" onclick="goBackToPhone()"><i class="fa-solid fa-arrow-left"></i> Change Number</button>
+      
+      <div class="auth-header">
+        <h2 class="auth-title">Verify OTP</h2>
+        <p class="auth-subtitle">We've sent a 6-digit code to <strong id="display-phone" style="color: #0f172a;"></strong></p>
+      </div>
+
+      <div class="dev-otp-box" id="dev-otp-box">
+        <i class="fa-solid fa-flask" style="color: #16a34a;"></i>
+        <span style="font-size: 14px; color: #15803d;"><strong>Dev OTP:</strong> <span id="dev-otp-val" style="font-family: monospace; font-size: 22px; letter-spacing: 4px; font-weight: 800;"></span></span>
+      </div>
+
+      <form onsubmit="handleVerifyOtp(event)">
+        <div class="form-group">
+          <div class="input-wrapper" style="padding: 4px;">
+            <input type="text" id="login-otp" class="input-field otp-input" inputmode="numeric" placeholder="●●●●●●" maxlength="6" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-auth" id="btn-verify-otp">Verify & Sign In</button>
+      </form>
+    </div>
+
+    <!-- Complete Profile Step -->
+    <div id="step-profile" style="display: none;">
+      <div class="auth-header" style="margin-bottom: 20px;">
+        <h2 class="auth-title">Complete Profile</h2>
+        <p class="auth-subtitle">Just a few more details to set up your account</p>
+      </div>
+
+      <form onsubmit="handleCompleteProfile(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <div class="input-wrapper">
+            <input type="text" id="profile-name" class="input-field" placeholder="e.g. Rahul Sharma" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <div class="input-wrapper">
+            <input type="email" id="profile-email" class="input-field" placeholder="you@example.com" required />
+          </div>
+        </div>
+        
+        <div id="profile-phone-group" style="display: none;">
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <div class="input-wrapper">
+              <div class="input-prefix">+91</div>
+              <input type="tel" id="profile-phone" class="input-field" placeholder="10-digit number" maxlength="10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Verify Number *</label>
+            <div style="display: flex; gap: 8px;">
+              <div class="input-wrapper" style="flex: 1;">
+                <input type="text" id="profile-otp" class="input-field" placeholder="6-digit OTP" maxlength="6" style="text-align: center; letter-spacing: 4px; font-weight: 700;"/>
+              </div>
+              <button type="button" onclick="handleProfileSendOtp()" id="btn-profile-send-otp" style="background: #f1f5f9; color: var(--primary); border: none; border-radius: 8px; padding: 0 16px; font-weight: 600; cursor: pointer;">Send OTP</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth" id="btn-save-profile" style="margin-top: 20px;">Complete Sign Up</button>
+        <div style="text-align: center; margin-top: 16px;">
+          <button type="button" onclick="performSignOut()" style="background: none; border: none; color: #94a3b8; font-size: 14px; cursor: pointer;">Sign Out securely</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/guest-login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tents (Tents) - Property Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43700",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cd4700",
+                        "primary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#380d00",
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5a4138",
+                        "outline": "#8f7066",
+                        "outline-variant": "#e3bfb2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#005ab7",
+                        "tertiary-fixed": "#d7e2ff",
+                        "success": "#2e7d32",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+        .custom-radio {
+            appearance: none; background-color: #fff; margin: 0; font: inherit; color: currentColor;
+            width: 1.15em; height: 1.15em; border: 2px solid #8f7066; border-radius: 50%; display: grid; place-content: center;
+        }
+        .custom-radio::before {
+            content: ""; width: 0.65em; height: 0.65em; border-radius: 50%; transform: scale(0); transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em #a43700;
+        }
+        .custom-radio:checked::before { transform: scale(1); }
+        .custom-radio:checked { border-color: #a43700; }
+        
+        .counter-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e3bfb2;
+            background: white; color: #a43700; cursor: pointer; transition: all 0.2s;
+        }
+        .counter-btn:hover:not(:disabled) { background: #ffdbcf; border-color: #a43700; }
+        .counter-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top App Bar -->
+    <header class="bg-[#f9f9f9] dark:bg-slate-950 docked full-width top-0 sticky z-40 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/property-amenities.html'" class="text-primary hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-bold tracking-tight text-lg text-on-surface">Tents & Tents</h1>
+            </div>
+            <div class="text-xl font-bold text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-32 max-w-4xl mx-auto">
+        <!-- Desktop Tabs Step Indicator -->
+        <div class="px-6 py-4 overflow-x-auto hide-scrollbar hidden md:block border-b border-surface-container-high">
+            <div class="flex items-center gap-6 text-sm font-semibold min-w-max">
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Basic Info
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Location
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Amenities
+                </div>
+                <div class="flex items-center gap-2 text-primary border-b-2 border-primary pb-1">
+                    <span class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center text-xs">4</span> Tents
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">5</span> Photos And Videos
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">6</span> Policies
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">7</span> Finance & Legal
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-8">
+            <h2 class="font-headline text-3xl font-extrabold tracking-tight mb-2 text-primary">Create Tent / Tent</h2>
+            <p class="text-on-surface-variant text-sm mb-8">Add the name and key features of this tent type.</p>
+
+            <!-- TENTS LIST -->
+            <div id="tents-list" class="space-y-4 mb-8">
+                <!-- Javascript will render cards here -->
+            </div>
+
+            <!-- EMPTY STATE & CREATE BUTTON -->
+            <div id="empty-state" class="text-center py-12 bg-surface-container-lowest border border-dashed border-outline-variant/60 rounded-xl mb-8">
+                <span class="material-symbols-outlined text-4xl text-outline mb-2">camping</span>
+                <p class="text-on-surface-variant font-medium mb-4">No tents created yet.</p>
+                <button onclick="openModal()" class="bg-primary hover:bg-primary-container text-white font-bold px-6 py-3 rounded-lg flex items-center gap-2 mx-auto">
+                    <span class="material-symbols-outlined text-sm">add</span> Create New tent
+                </button>
+            </div>
+            <div id="create-btn-container" class="hidden mb-8 text-center">
+                 <button onclick="openModal()" class="bg-primary hover:bg-primary-container text-white font-bold px-8 py-3 rounded-lg flex items-center gap-2 mx-auto shadow-sm">
+                    <span class="material-symbols-outlined text-sm">add</span> Create New tent
+                </button>
+            </div>
+
+            <!-- THE FORM -->
+            <div id="tent-form" class="hidden bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8 space-y-10">
+                <div class="flex justify-between items-center border-b border-surface-container-high pb-4">
+                    <h3 class="text-xl font-bold font-headline" id="form-title">Create New Tent</h3>
+                    <button onclick="closeForm()" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+                </div>
+
+                <!-- 1. Tent Details -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-tertiary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                        <h4 class="font-bold text-lg">Tent Details</h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tent type</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Choose the type that best describes this tent</p>
+                            <div class="relative">
+                                <select id="field-type" class="w-full appearance-none bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none pr-10">
+                                    <option value="Tent">Tent</option>
+                                    <option value="Camp">Camp</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tent view</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Describe what the guest will see from this tent</p>
+                            <div class="relative">
+                                <select id="field-view" class="w-full appearance-none bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none pr-10">
+                                    <option value="">Select tent view</option>
+                                    <option>No View</option> <option>Airport View</option> <option>Backwater View</option> <option>Bay View</option> <option>Beach View</option>
+                                    <option>City View</option> <option>Countryside View</option> <option>Courtyard View</option> <option>Desert View</option> <option>Forest View</option>
+                                    <option>Garden View</option> <option>Golf Course View</option> <option>Harbor View</option> <option>Hill View</option> <option>Inter-coastal View</option>
+                                    <option>Jungle View</option> <option>Lagoon View</option> <option>Lake View</option> <option>Landmark View</option> <option>Marina View</option>
+                                    <option>Monument View</option> <option>Mountain View</option> <option>Ocean View</option> <option>Palace View</option> <option>Park View</option>
+                                    <option>Pool View</option> <option>Resort View</option> <option>River View</option> <option>Sea View</option> <option>Temple View</option>
+                                    <option>Terrace View</option> <option>Valley View</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tent Size (Area)</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Specify the Indoor area only, excluding shared & outdoor spaces</p>
+                            <div class="flex gap-2">
+                                <div class="relative w-1/3">
+                                    <select id="field-size-unit" class="w-full appearance-none bg-surface-container-low border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none pr-10">
+                                        <option>Square Feet</option>
+                                        <option>Square Meter</option>
+                                    </select>
+                                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                                </div>
+                                <input type="number" id="field-size-val" placeholder="Enter size (Area)" class="w-2/3 bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tent Name</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Add a tent name that looks attractive to travellers (e.g. Luxury tent with private pool)</p>
+                            <input type="text" id="field-name" placeholder="Enter tent name" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Number of tents</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Total units available of this type</p>
+                            <input type="number" id="field-count" value="1" min="1" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                        </div>
+
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Description (Optional)</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-1">Describe the tent by highlighting its features, arrangement, amenities, and view</p>
+                            <textarea id="field-desc" placeholder="Write the description" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none min-h-[100px]"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-surface-container-high">
+
+                <!-- 2. Sleeping Arrangement & Occupancy -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-tertiary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                        <h4 class="font-bold text-lg">Sleeping Arrangement & Occupancy</h4>
+                    </div>
+                    <p class="text-sm text-on-surface-variant font-medium">Select bed types and how many guests this tent can host</p>
+
+                    <div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/30 space-y-4">
+                        <h5 class="font-bold text-sm">Standard Arrangement</h5>
+                        <div class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white p-4 rounded-lg border border-outline-variant/40">
+                            <div class="flex items-center gap-4 w-full sm:w-auto">
+                                <span class="material-symbols-outlined text-3xl text-primary">bed</span>
+                                <div>
+                                    <p class="font-bold text-sm">Bed Type 1</p>
+                                    <div class="relative mt-1">
+                                        <select class="appearance-none bg-surface border border-outline-variant/60 rounded py-1 px-3 text-xs pr-8 outline-none focus:border-primary w-40">
+                                            <option>Single Bed (3x6 ft)</option>
+                                            <option>Double Bed</option>
+                                            <option>King Bed</option>
+                                            <option>Queen Bed</option>
+                                        </select>
+                                        <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-sm">expand_more</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                <span class="text-xs font-bold text-on-surface-variant uppercase">Number of beds</span>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('bedCount', -1)">-</button>
+                                    <span id="bedCount" class="font-bold w-4 text-center">1</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('bedCount', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                            <span class="material-symbols-outlined text-sm">add</span> Add Another Bed Type
+                        </button>
+                    </div>
+
+                    <div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/30 space-y-4">
+                        <h5 class="font-bold text-sm border-b border-surface-container-high pb-2">Occupancy</h5>
+                        <p class="text-xs text-on-surface-variant">Occupancy details pre-filled based on bed arrangement, but you can adjust them.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8 mt-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-sm">Base adults</p>
+                                    <p class="text-xs text-on-surface-variant/70">Ideal number of adults supported</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('baseAdults', -1)">-</button>
+                                    <span id="baseAdults" class="font-bold w-4 text-center">1</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('baseAdults', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-sm">Maximum adults</p>
+                                    <p class="text-xs text-on-surface-variant/70">Max adults accommodated</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxAdults', -1)">-</button>
+                                    <span id="maxAdults" class="font-bold w-4 text-center">1</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxAdults', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-sm">Base children</p>
+                                    <p class="text-xs text-on-surface-variant/70">Max free children accommodated</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('baseChildren', -1)">-</button>
+                                    <span id="baseChildren" class="font-bold w-4 text-center">0</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('baseChildren', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-sm">Maximum children</p>
+                                    <p class="text-xs text-on-surface-variant/70">Max children accommodated</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxChildren', -1)">-</button>
+                                    <span id="maxChildren" class="font-bold w-4 text-center">0</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxChildren', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center sm:col-span-2 border-t border-outline-variant/30 pt-4">
+                                <div>
+                                    <p class="font-bold text-sm text-primary">Maximum occupancy</p>
+                                    <p class="text-xs text-on-surface-variant/70">Total guests accommodated</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxOcc', -1)">-</button>
+                                    <span id="maxOcc" class="font-bold w-4 text-center">1</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('maxOcc', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-surface-container-high">
+
+                <!-- 3. Bathtent Details -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-tertiary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                        <h4 class="font-bold text-lg">Bathtent Details</h4>
+                    </div>
+                    <p class="text-sm text-on-surface-variant font-medium">Add details of bathtent(s) for this tent type</p>
+
+                    <div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/30">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Bathtent Type</label>
+                                <div class="relative w-full sm:w-1/2">
+                                    <select id="bathtent-type" onchange="toggleBathtentSharing(this.value)" class="w-full appearance-none bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none pr-10">
+                                        <option value="Personal">Personal (Attached)</option>
+                                        <option value="Common">Common</option>
+                                        <option value="Limited Sharing">Limited Sharing</option>
+                                    </select>
+                                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                                </div>
+                            </div>
+                            
+                            <div id="sharing-counter" class="hidden flex justify-between items-center bg-white p-4 rounded-lg border border-outline-variant/40 mt-4">
+                                <div>
+                                    <p class="font-bold text-sm">Tents Sharing Bathtent</p>
+                                    <p class="text-xs text-on-surface-variant/70">How many tents share this bathtent facility?</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="counter-btn" onclick="updateCount('shareCount', -1)">-</button>
+                                    <span id="shareCount" class="font-bold w-4 text-center">2</span>
+                                    <button type="button" class="counter-btn" onclick="updateCount('shareCount', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-surface-container-high">
+
+                <!-- 4 & 5. Meal Plan, Rates & Inventory -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-tertiary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">4</span>
+                        <h4 class="font-bold text-lg">Meal Plan, Rates & Inventory Details</h4>
+                    </div>
+                    <p class="text-sm text-on-surface-variant font-medium">Set up the meal plan, pricing, and inventory to make this tent ready to sell.</p>
+
+                    <div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/30 space-y-6">
+                        
+                        <!-- Meals -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Meal Options</label>
+                            <p class="text-xs text-on-surface-variant/70">Select the meals included with this tent type</p>
+                            <div class="relative w-full">
+                                <select id="field-meal" class="w-full appearance-none bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none pr-10">
+                                    <option value="">Select</option>
+                                    <option>Accommodation only</option>
+                                    <option>FREE Breakfast</option>
+                                    <option>Free Breakfast and Lunch/Dinner</option>
+                                    <option>FREE Breakfast, Lunch and Dinner</option>
+                                    <option>FREE Cooked Breakfast</option>
+                                    <option>FREE Breakfast and lunch</option>
+                                    <option>FREE Breakfast and Dinner</option>
+                                    <option>FREE Lunch</option><option>FREE Dinner</option><option>FREE Lunch and Dinner</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                            </div>
+                        </div>
+
+                        <hr class="border-outline-variant/30">
+
+                        <!-- Tent Prices -->
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-sm">Tent Prices</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Base Rate for 1 adult</label>
+                                    <p class="text-xs text-on-surface-variant/70 mb-2">Enter the standard tent rate</p>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-on-surface-variant font-medium">₹</span>
+                                        </div>
+                                        <input type="number" id="field-price" placeholder="Enter tent rate" oninput="calculateChild()" class="w-full pl-8 bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Paid Child Charge</label>
+                                    <p class="text-xs text-on-surface-variant/70 mb-2">Charge per child aged 7 to 17 years</p>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-on-surface-variant font-medium">₹</span>
+                                        </div>
+                                        <input type="number" id="field-child-price" placeholder="Half of adult rate" class="w-full pl-8 bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface-variant">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-outline-variant/30">
+
+                        <!-- Inventory Calendar -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-2 text-on-surface-variant mb-2">
+                                <span class="material-symbols-outlined text-lg">calendar_month</span>
+                                <h5 class="font-bold text-sm">Inventory Calendar</h5>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Start Date</label>
+                                    <input type="date" id="field-start" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">End Date</label>
+                                    <input type="date" id="field-end" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="flex justify-end gap-4 pt-6 mt-6 border-t border-surface-container-high">
+                    <button type="button" onclick="closeForm()" class="px-6 py-2.5 rounded-lg border border-outline-variant/60 text-on-surface-variant font-bold text-sm hover:bg-surface-container-low transition-colors">Cancel</button>
+                    <button type="button" onclick="saveTent()" class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:bg-primary-container transition-colors shadow-sm">Save Tent Info</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal for Create New Tent -->
+    <div id="create-modal" class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-surface-container-lowest rounded-xl max-w-md w-full shadow-2xl p-6 relative animate-fade-in-up">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+            <h3 class="text-xl font-headline font-bold mb-4 text-primary">Create New Tent</h3>
+            
+            <div class="space-y-6">
+                <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/30 space-y-3">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="radio" name="modal_type" value="new" checked class="custom-radio w-5 h-5" onchange="toggleModalType()">
+                        <span class="font-bold text-sm">Completely New Tent</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="radio" name="modal_type" value="similar" class="custom-radio w-5 h-5" onchange="toggleModalType()">
+                        <span class="font-bold text-sm">Similar to an existing tent</span>
+                    </label>
+                </div>
+
+                <div id="modal-similar-select" class="hidden space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Select existing tent to copy</label>
+                    <div class="relative">
+                        <select id="modal-existing" class="w-full appearance-none bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary outline-none">
+                            <!-- Populated via JS -->
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">New Tent Name</label>
+                    <input type="text" id="modal-name" placeholder="Enter name" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary outline-none">
+                </div>
+
+                <button onclick="handleModalCreate()" class="w-full bg-primary hover:bg-primary-container text-white font-bold py-3 rounded-lg shadow-sm transition-colors mt-2">
+                    Create Tent
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation -->
+    <footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 z-40">
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+            <button onclick="window.location.href='/property-amenities.html'" class="text-primary font-bold text-sm flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-xl transition-colors">
+                <span class="material-symbols-outlined text-lg">west</span> Previous
+            </button>
+            <div class="flex gap-4">
+                <button class="text-on-surface-variant font-bold text-sm px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+                <button onclick="saveTentsAndContinue()" class="bg-gradient-to-br from-primary to-primary-container hover:from-primary-container hover:to-primary text-white font-bold text-sm flex items-center gap-2 px-8 py-2.5 rounded shadow-sm transition-all focus:scale-95">
+                    Continue <span class="material-symbols-outlined text-lg">east</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let tents = [];
+        let editingId = null;
+
+        // Custom Counters Logic
+        function updateCount(id, delta) {
+            const el = document.getElementById(id);
+            let val = parseInt(el.innerText);
+            val += delta;
+            // minimum limits
+            if(id === 'baseChildren' || id === 'maxChildren') {
+                if(val < 0) val = 0;
+            } else {
+                if(val < 1) val = 1;
+            }
+            el.innerText = val;
+        }
+
+        // Bathtent Toggle
+        function toggleBathtentSharing(val) {
+            const el = document.getElementById('sharing-counter');
+            if (val === 'Common' || val === 'Limited Sharing') {
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        }
+
+        // Pricing Calculation
+        function calculateChild() {
+            const adultPrice = parseFloat(document.getElementById('field-price').value);
+            if (!isNaN(adultPrice) && adultPrice > 0) {
+                document.getElementById('field-child-price').value = Math.round(adultPrice / 2);
+            } else {
+                document.getElementById('field-child-price').value = '';
+            }
+        }
+
+        // Setup Init Dates
+        const today = new Date();
+        const nextYear = new Date(today);
+        nextYear.setFullYear(today.getFullYear() + 1);
+        document.getElementById('field-start').value = today.toISOString().split('T')[0];
+        document.getElementById('field-end').value = nextYear.toISOString().split('T')[0];
+
+        // Core UI Logic
+        function render() {
+            const listEl = document.getElementById('tents-list');
+            const emptyEl = document.getElementById('empty-state');
+            const createBtnEl = document.getElementById('create-btn-container');
+            const formEl = document.getElementById('tent-form');
+
+            if (tents.length === 0) {
+                emptyEl.classList.remove('hidden');
+                listEl.classList.add('hidden');
+                createBtnEl.classList.add('hidden');
+                if(!editingId && formEl.classList.contains('hidden') === false) {
+                   // if empty and not editing, just showing empty state
+                }
+            } else {
+                emptyEl.classList.add('hidden');
+                listEl.classList.remove('hidden');
+                
+                // Only show top create button if form is closed
+                if(formEl.classList.contains('hidden')) {
+                    createBtnEl.classList.remove('hidden');
+                } else {
+                    createBtnEl.classList.add('hidden');
+                }
+
+                listEl.innerHTML = tents.map((tent, index) => `
+                    <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-5 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-primary/10 text-primary w-12 h-12 flex items-center justify-center rounded-lg">
+                                <span class="material-symbols-outlined">camping</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold tracking-wider text-success uppercase bg-success/10 px-2 py-0.5 rounded">Created (${index + 1})</span>
+                                <h4 class="font-bold text-lg text-on-surface mt-1">${tent.name || 'Unnamed ' + tent.type}</h4>
+                                <p class="text-xs text-on-surface-variant font-medium">${tent.type} • ${tent.count} units • ₹${tent.price || 0}</p>
+                            </div>
+                        </div>
+                        <button onclick="editTent('${tent.id}')" class="text-primary font-bold text-sm px-4 py-2 hover:bg-primary/5 rounded-lg border border-primary/20 transition-colors">Edit Tent</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Modal Logic
+        function openModal() {
+            const selectEl = document.getElementById('modal-existing');
+            if(tents.length > 0) {
+                 selectEl.innerHTML = tents.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+            }
+            // default to new
+            document.querySelector('input[name="modal_type"][value="new"]').checked = true;
+            toggleModalType();
+            document.getElementById('modal-name').value = '';
+            
+            document.getElementById('create-modal').classList.remove('hidden');
+            document.getElementById('create-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('create-modal').classList.add('hidden');
+            document.getElementById('create-modal').classList.remove('flex');
+        }
+
+        function toggleModalType() {
+            const isSimilar = document.querySelector('input[name="modal_type"]:checked').value === 'similar';
+            const selectContainer = document.getElementById('modal-similar-select');
+            if(isSimilar && tents.length > 0) {
+                selectContainer.classList.remove('hidden');
+            } else {
+                selectContainer.classList.add('hidden');
+                if(isSimilar && tents.length === 0) {
+                    alert("No existing tents to copy from!");
+                    document.querySelector('input[name="modal_type"][value="new"]').checked = true;
+                }
+            }
+        }
+
+        function handleModalCreate() {
+            const isSimilar = document.querySelector('input[name="modal_type"]:checked').value === 'similar';
+            const newName = document.getElementById('modal-name').value;
+            
+            closeModal();
+            editingId = "new_" + Date.now();
+            
+            if(isSimilar && tents.length > 0) {
+                const copyId = document.getElementById('modal-existing').value;
+                const src = tents.find(t => t.id === copyId);
+                if(src) {
+                    fillForm(src);
+                }
+            } else {
+                clearForm();
+            }
+
+            if(newName) {
+                document.getElementById('field-name').value = newName;
+            }
+
+            document.getElementById('form-title').innerText = "Create New Tent";
+            document.getElementById('tent-form').classList.remove('hidden');
+            render();
+            // scroll to form
+            document.getElementById('tent-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Logic
+        function editTent(id) {
+            editingId = id;
+            const tent = tents.find(t => t.id === id);
+            if(tent) {
+                fillForm(tent);
+                document.getElementById('form-title').innerText = "Edit " + (tent.name || tent.type);
+                document.getElementById('tent-form').classList.remove('hidden');
+                render();
+                document.getElementById('tent-form').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function closeForm() {
+            document.getElementById('tent-form').classList.add('hidden');
+            editingId = null;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function saveTent() {
+            const tentData = {
+                id: editingId && editingId.startsWith("new_") ? Date.now().toString() : (editingId || Date.now().toString()),
+                type: document.getElementById('field-type').value,
+                view: document.getElementById('field-view').value,
+                sizeVal: document.getElementById('field-size-val').value,
+                sizeUnit: document.getElementById('field-size-unit').value,
+                name: document.getElementById('field-name').value,
+                count: document.getElementById('field-count').value,
+                desc: document.getElementById('field-desc').value,
+                // Counters
+                bedCount: document.getElementById('bedCount').innerText,
+                baseAdults: document.getElementById('baseAdults').innerText,
+                maxAdults: document.getElementById('maxAdults').innerText,
+                baseChildren: document.getElementById('baseChildren').innerText,
+                maxChildren: document.getElementById('maxChildren').innerText,
+                maxOcc: document.getElementById('maxOcc').innerText,
+                // Bathtent
+                bathtentType: document.getElementById('bathtent-type').value,
+                shareCount: document.getElementById('shareCount').innerText,
+                // Meal & Pricing
+                meal: document.getElementById('field-meal').value,
+                price: document.getElementById('field-price').value,
+                childPrice: document.getElementById('field-child-price').value,
+                start: document.getElementById('field-start').value,
+                end: document.getElementById('field-end').value
+            };
+
+            const index = tents.findIndex(t => t.id === tentData.id);
+            if(index > -1) {
+                tents[index] = tentData; // Update
+            } else {
+                tents.push(tentData); // Create
+            }
+            
+            closeForm();
+        }
+
+        function saveTentsAndContinue() {
+            localStorage.setItem('wci_step_tents', JSON.stringify(tents));
+            window.location.href = '/property-media.html';
+        }
+
+        function clearForm() {
+            document.getElementById('field-type').value = 'Tent';
+            document.getElementById('field-view').value = '';
+            document.getElementById('field-size-val').value = '';
+            document.getElementById('field-name').value = '';
+            document.getElementById('field-count').value = '1';
+            document.getElementById('field-desc').value = '';
+            
+            document.getElementById('bedCount').innerText = '1';
+            document.getElementById('baseAdults').innerText = '1';
+            document.getElementById('maxAdults').innerText = '1';
+            document.getElementById('baseChildren').innerText = '0';
+            document.getElementById('maxChildren').innerText = '0';
+            document.getElementById('maxOcc').innerText = '1';
+            
+            document.getElementById('bathtent-type').value = 'Personal';
+            toggleBathtentSharing('Personal');
+            
+            document.getElementById('field-meal').value = '';
+            document.getElementById('field-price').value = '';
+            document.getElementById('field-child-price').value = '';
+        }
+
+        function fillForm(tent) {
+            document.getElementById('field-type').value = tent.type || 'Tent';
+            document.getElementById('field-view').value = tent.view || '';
+            document.getElementById('field-size-val').value = tent.sizeVal || '';
+            document.getElementById('field-size-unit').value = tent.sizeUnit || 'Square Feet';
+            document.getElementById('field-name').value = tent.name || '';
+            document.getElementById('field-count').value = tent.count || '1';
+            document.getElementById('field-desc').value = tent.desc || '';
+            
+            document.getElementById('bedCount').innerText = tent.bedCount || '1';
+            document.getElementById('baseAdults').innerText = tent.baseAdults || '1';
+            document.getElementById('maxAdults').innerText = tent.maxAdults || '1';
+            document.getElementById('baseChildren').innerText = tent.baseChildren || '0';
+            document.getElementById('maxChildren').innerText = tent.maxChildren || '0';
+            document.getElementById('maxOcc').innerText = tent.maxOcc || '1';
+            
+            document.getElementById('bathtent-type').value = tent.bathtentType || 'Personal';
+            toggleBathtentSharing(tent.bathtentType || 'Personal');
+            if(tent.shareCount) document.getElementById('shareCount').innerText = tent.shareCount;
+            
+            document.getElementById('field-meal').value = tent.meal || '';
+            document.getElementById('field-price').value = tent.price || '';
+            document.getElementById('field-child-price').value = tent.childPrice || '';
+            if(tent.start) document.getElementById('field-start').value = tent.start;
+            if(tent.end) document.getElementById('field-end').value = tent.end;
+        }
+
+        // Initial render
+        render();
+
+    </script>
+
+    <style>
+        .animate-fade-in-up {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>

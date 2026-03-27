@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Policies - Property Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43700",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cd4700",
+                        "primary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#380d00",
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5a4138",
+                        "outline": "#8f7066",
+                        "outline-variant": "#e3bfb2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#005ab7",
+                        "tertiary-fixed": "#d7e2ff",
+                        "success": "#2e7d32",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+        .custom-radio {
+            appearance: none; background-color: #fff; margin: 0; font: inherit; color: currentColor;
+            width: 1.15em; height: 1.15em; border: 2px solid #8f7066; border-radius: 50%; display: grid; place-content: center;
+        }
+        .custom-radio::before {
+            content: ""; width: 0.65em; height: 0.65em; border-radius: 50%; transform: scale(0); transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em #a43700;
+        }
+        .custom-radio:checked::before { transform: scale(1); }
+        .custom-radio:checked { border-color: #a43700; }
+        
+        .custom-checkbox {
+            appearance: none; background-color: #fff; margin: 0; display: grid; place-content: center;
+            width: 1.25em; height: 1.25em; border: 2px solid #8f7066; border-radius: 0.25rem; transition: all 0.2s;
+        }
+        .custom-checkbox::before {
+            content: ""; width: 0.65em; height: 0.65em; transform: scale(0); transition: 120ms transform ease-in-out; 
+            box-shadow: inset 1em 1em white; background-color: white; transform-origin: bottom left; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        .custom-checkbox:checked { background-color: #a43700; border-color: #a43700; }
+        .custom-checkbox:checked::before { transform: scale(1); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top App Bar -->
+    <header class="bg-[#f9f9f9] dark:bg-slate-950 docked full-width top-0 sticky z-40 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/property-media.html'" class="text-primary hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-bold tracking-tight text-lg text-on-surface">Policies</h1>
+            </div>
+            <div class="text-xl font-bold text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-32 max-w-4xl mx-auto">
+        <!-- Desktop Tabs Step Indicator -->
+        <div class="px-6 py-4 overflow-x-auto hide-scrollbar hidden md:block border-b border-surface-container-high">
+            <div class="flex items-center gap-6 text-sm font-semibold min-w-max">
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Basic Info
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Location
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Amenities
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Tents
+                </div>
+                <div class="flex items-center gap-2 text-success opacity-80 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Photos And Videos
+                </div>
+                <div class="flex items-center gap-2 text-primary border-b-2 border-primary pb-1">
+                    <span class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center text-xs">6</span> Policies
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">7</span> Finance & Legal
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-8">
+            <h2 class="font-headline text-3xl font-extrabold tracking-tight mb-2 text-primary">Policies</h2>
+            <p class="text-on-surface-variant text-sm mb-8">Mention all the policies applicable at your property.</p>
+
+            <div class="space-y-10">
+                
+                <!-- 1. Check-in & Check-out Time -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-tertiary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[18px]">schedule</span>
+                        </span>
+                        <h3 class="text-lg font-bold font-headline text-on-surface">Check-in & Check-out Time</h3>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6 ml-11">Specify the check-in & check-out time at your property</p>
+                    
+                    <div class="ml-11 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Check-in Time</label>
+                            <input type="time" value="12:00" class="w-full bg-surface-container border border-outline-variant/40 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            <p class="text-xs text-on-surface-variant/70 mt-1 pl-1">Default 12:00 pm (noon)</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Check-out Time</label>
+                            <input type="time" value="12:00" class="w-full bg-surface-container border border-outline-variant/40 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            <p class="text-xs text-on-surface-variant/70 mt-1 pl-1">Default 12:00 pm (noon)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Cancellation Policy -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8">
+                     <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-[#d14b1a] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[18px]">event_busy</span>
+                        </span>
+                        <h3 class="text-lg font-bold font-headline text-on-surface">Cancellation Policy</h3>
+                    </div>
+                    <div class="ml-11 bg-primary-fixed/30 border border-primary-fixed rounded-lg p-5">
+                        <p class="text-sm text-on-primary-fixed font-medium leading-relaxed">
+                            Offering a flexible cancellation policy helps travellers book in advance. <br><br>
+                            Selected policy would be applicable to 3 rateplans created. You can modify this policy after completing the listing.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-surface-container-high">
+
+                <div class="flex flex-col gap-1 items-start">
+                    <h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">Property Rules <span class="text-lg font-medium text-outline">(Optional)</span></h2>
+                    <p class="text-on-surface-variant text-sm mb-4">Add property rules based on the requirement of your property listing</p>
+                </div>
+
+                <!-- RULE BLOCKS -->
+                
+                <!-- Guest Profile -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="3">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Guest Profile</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/3 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you allow unmarried couples?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_unmarried" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_unmarried" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you allow guests below 18 years of age at your property?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_below18" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_below18" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Groups with only male guests are allowed at your property?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_malegroups" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_malegroups" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Acceptable Identity Proofs -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="2">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Acceptable Identity Proofs</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/2 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper is-multi">
+                            <p class="text-sm font-bold text-on-surface mb-1">Acceptable Identity Proofs</p>
+                            <p class="text-xs text-on-surface-variant mb-3">Select all that apply</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <label class="flex items-center gap-3 cursor-pointer p-3 border border-outline-variant/40 rounded-lg hover:bg-surface-container-low transition-colors"><input type="checkbox" name="idproof" value="Passport" class="custom-checkbox"> <span class="text-sm">Passport</span></label>
+                                <label class="flex items-center gap-3 cursor-pointer p-3 border border-outline-variant/40 rounded-lg hover:bg-surface-container-low transition-colors"><input type="checkbox" name="idproof" value="Aadhaar" class="custom-checkbox"> <span class="text-sm">Aadhaar</span></label>
+                                <label class="flex items-center gap-3 cursor-pointer p-3 border border-outline-variant/40 rounded-lg hover:bg-surface-container-low transition-colors"><input type="checkbox" name="idproof" value="Driving License" class="custom-checkbox"> <span class="text-sm">Driving License</span></label>
+                                <label class="flex items-center gap-3 cursor-pointer p-3 border border-outline-variant/40 rounded-lg hover:bg-surface-container-low transition-colors"><input type="checkbox" name="idproof" value="Govt.ID" class="custom-checkbox"> <span class="text-sm">Govt.ID</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Are IDs of the same city at the property allowed?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_samecityid" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_samecityid" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Property Restrictions -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="4">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Property Restrictions</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/4 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                         <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-1">Is smoking allowed anywhere within the premises?</p>
+                            <p class="text-xs text-on-surface-variant/70 mb-3">(Select 'No' if it's not permitted, even in outdoor spaces like balconies or lawns, or any designated smoking area)</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_smoking" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_smoking" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Are Private parties or events allowed at the property?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_parties" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_parties" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Is your property accessible for guests who use a wheelchair?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_wheelchair" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_wheelchair" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Can guests invite any outside visitors in the tent during their stay?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_visitors" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_visitors" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pet Policy -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="2">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Pet Policy</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/2 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Any Pet(s) living on the property?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_petsliving" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_petsliving" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Are Pets Allowed?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_petsallowed" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_petsallowed" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                 <!-- Checkin/Checkout Policies -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="1">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Checkin and Checkout Policies</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/1 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you have a 24-hour check-in?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_checkin" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_checkin" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Infant Policy -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="2">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Infant Policy</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/2 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you want to include 1 infant (0-2 yrs) per tent without counting them in total tent occupancy?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_infantocc" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_infantocc" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you provide complimentary food item(s) like warm milk for infants (0-2 yrs) on request?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_infantfood" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_infantfood" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Extra Bed Inclusion Policy -->
+                 <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="1">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Extra Bed Inclusion Policy</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/1 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-xs text-on-surface-variant mb-4">This confirms whether extra bed/mattress is included in the extra adult/paid child rates defined for each rate plan</p>
+                            <p class="text-sm font-bold text-on-surface mb-3">Is extra bed/mattress included in extra adult/paid child rates?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedinc" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedinc" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Extra Bed Policies -->
+                 <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="2">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Extra Bed Policies</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/2 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you provide bed to extra adults?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedadults" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedadults" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                        <div class="question-wrapper">
+                            <p class="text-sm font-bold text-on-surface mb-3">Do you provide bed to extra kids?</p>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedkids" value="Yes" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">Yes</span></label>
+                                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="rule_extrabedkids" value="No" class="custom-radio"> <span class="text-sm font-medium text-on-surface-variant">No</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Custom Policy -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="1">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Custom Policy</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/1 Rules Added</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="question-wrapper is-text">
+                            <textarea placeholder="Please add details..." class="w-full bg-surface-container-low border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none min-h-[120px] resize-y" maxlength="3000" oninput="this.nextElementSibling.innerText = this.value.length + ' of 3000'"></textarea>
+                            <p class="text-xs text-on-surface-variant/70 text-right mt-1 font-mono">0 of 3000</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Meal rack prices -->
+                <section class="rule-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6" data-total="3">
+                    <div class="flex items-center justify-between mb-4 border-b border-surface-container-high pb-3">
+                        <h4 class="font-bold text-lg text-primary">Meal rack prices</h4>
+                        <span class="counter text-xs font-bold text-on-surface bg-surface-container px-3 py-1 rounded-full uppercase tracking-wider border border-outline-variant/30">0/3 Rules Added</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="question-wrapper is-text">
+                            <label class="block text-sm font-bold text-on-surface mb-2">Breakfast</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">₹</div>
+                                <input type="number" placeholder="Enter" class="w-full pl-8 bg-surface border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            </div>
+                        </div>
+                        <div class="question-wrapper is-text">
+                            <label class="block text-sm font-bold text-on-surface mb-2">Lunch</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">₹</div>
+                                <input type="number" placeholder="Enter" class="w-full pl-8 bg-surface border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            </div>
+                        </div>
+                        <div class="question-wrapper is-text">
+                            <label class="block text-sm font-bold text-on-surface mb-2">Dinner</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">₹</div>
+                                <input type="number" placeholder="Enter" class="w-full pl-8 bg-surface border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 z-40">
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+            <button onclick="window.location.href='/property-media.html'" class="text-primary font-bold text-sm flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-xl transition-colors">
+                <span class="material-symbols-outlined text-lg">west</span> Previous
+            </button>
+            <div class="flex gap-4">
+                <button class="text-on-surface-variant font-bold text-sm px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+                <button onclick="savePoliciesAndContinue()" class="bg-gradient-to-br from-primary to-primary-container hover:from-primary-container hover:to-primary text-white font-bold text-sm flex items-center gap-2 px-8 py-2.5 rounded shadow-sm transition-all focus:scale-95">
+                    Save And Continue <span class="material-symbols-outlined text-lg">east</span>
+                </button>
+                <script>
+                function savePoliciesAndContinue() {
+                    const data = {};
+                    // Collect check-in/out times
+                    const timeInputs = document.querySelectorAll('input[type="time"]');
+                    if (timeInputs[0]) data.checkIn = timeInputs[0].value;
+                    if (timeInputs[1]) data.checkOut = timeInputs[1].value;
+                    // Collect all radio answers by name
+                    document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+                        data[r.name] = r.value;
+                    });
+                    // Collect checkboxes
+                    const idProofs = [...document.querySelectorAll('input[name="idproof"]:checked')].map(c => c.value);
+                    if (idProofs.length) data.idproofs = idProofs;
+                    // Collect text areas
+                    const textarea = document.querySelector('.question-wrapper.is-text textarea');
+                    if (textarea) data.customPolicy = textarea.value;
+                    data.cancellation = data.cancellation || 'Flexible';
+                    localStorage.setItem('wci_step_policies', JSON.stringify(data));
+                    window.location.href = '/property-finance.html';
+                }
+                </script>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Automatic Rules Counter Logic
+        function attachCounters() {
+            const ruleGroups = document.querySelectorAll('.rule-group');
+            
+            ruleGroups.forEach(group => {
+                const total = parseInt(group.getAttribute('data-total'));
+                const counterDisplay = group.querySelector('.counter');
+                const wrappers = group.querySelectorAll('.question-wrapper');
+
+                function updateCount() {
+                    let answeredCount = 0;
+                    wrappers.forEach(wrapped => {
+                        // Multi logic
+                        if (wrapped.classList.contains('is-multi')) {
+                            const checks = wrapped.querySelectorAll('input[type="checkbox"]');
+                            const anyChecked = Array.from(checks).some(c => c.checked);
+                            if (anyChecked) answeredCount++;
+                        }
+                        // Text logic
+                        else if (wrapped.classList.contains('is-text')) {
+                            const inputs = wrapped.querySelectorAll('input, textarea');
+                            const hasValue = Array.from(inputs).some(i => i.value.trim().length > 0);
+                            if (hasValue) answeredCount++;
+                        }
+                        // Radio logic (default)
+                        else {
+                            const radios = wrapped.querySelectorAll('input[type="radio"]');
+                            const isSelected = Array.from(radios).some(r => r.checked);
+                            if (isSelected) answeredCount++;
+                        }
+                    });
+
+                    // Update UI
+                    counterDisplay.innerText = `${answeredCount}/${total} Rules Added`;
+                    
+                    // Visual feedback
+                    if (answeredCount === total) {
+                        counterDisplay.classList.add('bg-success/10', 'text-success', 'border-success/30');
+                        counterDisplay.classList.remove('bg-surface-container', 'text-on-surface', 'border-outline-variant/30');
+                    } else {
+                         counterDisplay.classList.remove('bg-success/10', 'text-success', 'border-success/30');
+                         counterDisplay.classList.add('bg-surface-container', 'text-on-surface', 'border-outline-variant/30');
+                    }
+                }
+
+                // Attach event listeners to all inputs in this group
+                const allInputs = group.querySelectorAll('input, select, textarea');
+                allInputs.forEach(input => {
+                    input.addEventListener('change', updateCount);
+                    input.addEventListener('input', updateCount); // for text typing
+                });
+
+                // Init check
+                updateCount();
+            });
+        }
+
+        // Run on load
+        attachCounters();
+    </script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Host with WildCamp India | Partner Portal</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* Specific styles for partner page to make it distinct but consistent */
+    .partner-hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=1600') center/cover no-repeat;
+    }
+    .partner-hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .partner-hero-content p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    .steps-section {
+      padding: 80px 5%;
+      background: var(--bg-dark);
+      text-align: center;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .step-card {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease;
+    }
+    .step-card:hover { transform: translateY(-10px); }
+    .step-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .showcase-section { padding: 100px 5%; background: var(--bg); border-top: 1px solid rgba(255,255,255,0.05); }
+    .showcase-container { max-width: 1200px; margin: 0 auto; display: flex; gap: 80px; align-items: center; }
+    .showcase-left { flex: 1; position: relative; }
+    .showcase-right { flex: 1.2; position: relative; perspective: 1000px; }
+    
+    .accordion { display: flex; flex-direction: column; position: relative; margin-left: 10px; }
+    .accordion::before { content: ''; position: absolute; left: 7px; top: 30px; bottom: 40px; width: 2px; background: rgba(255,255,255,0.1); z-index: 0; }
+    
+    .acc-item { position: relative; z-index: 1; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px; cursor: pointer; }
+    .acc-item:last-child { border-bottom: none; }
+    
+    .acc-header { display: flex; align-items: center; padding: 18px 0; transition: var(--transition); }
+    .acc-header:hover h4 { color: #f97316; }
+    
+    .acc-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(255,255,255,0.3); margin-right: 24px; transition: var(--transition); position: relative; z-index: 2; flex-shrink: 0; }
+    
+    .acc-item.active .acc-dot { border-color: #f97316; background: #f97316; box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.2); }
+    
+    .acc-header h4 { font-size: 1.15rem; font-weight: 500; color: var(--text-light); flex: 1; transition: var(--transition); margin:0; }
+    .acc-item.active .acc-header h4 { color: var(--white); font-weight: 700; }
+    
+    .acc-arrow { color: var(--text-light); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.9rem; }
+    .acc-item.active .acc-arrow { transform: rotate(180deg); color: #f97316; }
+    
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease; opacity: 0; padding-left: 40px; }
+    .acc-item.active .acc-body { max-height: 150px; opacity: 1; margin-bottom: 16px; }
+    .acc-body p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin:0; padding-right: 20px;}
+    
+    .showcase-img-container { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.6); transform: rotateY(-5deg) rotateX(2deg); transition: transform 0.5s ease; }
+    .showcase-img-container:hover { transform: rotateY(0deg) rotateX(0deg); }
+    .showcase-img-container img { width: 100%; height: 500px; object-fit: cover; border-radius: 16px; transition: opacity 0.3s ease, transform 0.3s ease; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+    
+    .showcase-img-container img.fade { opacity: 0.2; transform: scale(0.98); }
+
+    @media (max-width: 900px) {
+      .showcase-container { flex-direction: column; gap: 40px; }
+      .showcase-right { width: 100%; perspective: none; }
+      .showcase-img-container { transform: none; padding: 8px; }
+      .showcase-img-container:hover { transform: none; }
+      .showcase-img-container img { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-brand">
+      <i class="fa-solid fa-campground"></i>
+      <span>WildCamp India <span style="color:var(--primary); font-size:14px; margin-left:8px;">PARTNER</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">Guest Portal</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-nav" id="btn-nav-login" onclick="openModal('host-login-modal')">Host Log In</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="partner-hero">
+    <div class="partner-hero-content reveal">
+      <h1>Turn your land into a <br><span class="gradient-text">lucrative escape</span></h1>
+      <p>List your campsite, homestay, or glamping property to millions of adventure seekers across India.</p>
+      <button class="btn-hero-primary" style="padding: 18px 40px; font-size: 1.1rem;" onclick="openModal('host-login-modal')">
+        <i class="fa-solid fa-rocket"></i> Get Started
+      </button>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps-section">
+    <h2 class="section-title reveal">How it <span class="gradient-text">Works</span></h2>
+    <p class="section-subtitle reveal">Simple, transparent, and built for growth.</p>
+    
+    <div class="steps-grid">
+      <div class="step-card reveal" style="--delay: 0s">
+        <div class="step-icon"><i class="fa-solid fa-user-plus"></i></div>
+        <h3>1. Create an Account</h3>
+        <p style="color:var(--text-light); margin-top:15px; line-height:1.6">Sign up in seconds using your mobile number or Google account. We verify all hosts to maintain quality.</p>
+      </div>
+      <div class="step-card reveal" style="--delay: 0.15s">
+        <div class="step-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3>2. List your Property</h3>
+        <p style="color:var(--text-light); margin-top:15px; line-height:1.6">Upload breathtaking photos, describe your amenities, set your rules, and define your own night-rate freely.</p>
+      </div>
+      <div class="step-card reveal" style="--delay: 0.3s">
+        <div class="step-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <h3>3. Welcome Guests & Earn</h3>
+        <p style="color:var(--text-light); margin-top:15px; line-height:1.6">Manage bookings via your real-time dashboard. Provide incredible hospitality, earn great reviews, and get paid.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Showcase -->
+  <section class="showcase-section">
+    <div class="showcase-container">
+      <div class="showcase-left reveal">
+        <h3 style="color:#f97316; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; display:flex; align-items:center; gap: 10px;">
+          <hr style="width: 40px; border: none; height: 3px; background: #f97316; margin:0;"> FEATURES
+        </h3>
+        <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--white); margin-bottom: 40px; line-height: 1.2;">Manage & grow your business</h2>
+        
+        <div class="accordion">
+          <!-- Item 1 -->
+          <div class="acc-item active" data-img="/add-property.png">
+            <div class="acc-header">
+              <div class="acc-dot"></div>
+              <h4>Quick & Easy Property Listing</h4>
+              <i class="fa-solid fa-chevron-down acc-arrow"></i>
+            </div>
+            <div class="acc-body">
+              <p>Add your property details in seconds. Just enter your location, set your price, and you're ready to go!</p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="acc-item" data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&w=800&q=80">
+            <div class="acc-header">
+              <div class="acc-dot"></div>
+              <h4>Full control on rates & availability</h4>
+              <i class="fa-solid fa-chevron-down acc-arrow"></i>
+            </div>
+            <div class="acc-body">
+              <p>Set your own night-rates, bulk block dates for maintenance, and define weekend surcharges freely.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="acc-item" data-img="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&w=800&q=80">
+            <div class="acc-header">
+              <div class="acc-dot"></div>
+              <h4>Real-time analytics for better decisions</h4>
+              <i class="fa-solid fa-chevron-down acc-arrow"></i>
+            </div>
+            <div class="acc-body">
+              <p>Track your revenue, upcoming guest check-ins, and property performance from a single powerful dashboard.</p>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="acc-item" data-img="https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&w=800&q=80">
+            <div class="acc-header">
+              <div class="acc-dot"></div>
+              <h4>Verified guest community</h4>
+              <i class="fa-solid fa-chevron-down acc-arrow"></i>
+            </div>
+            <div class="acc-body">
+              <p>Host with peace of mind. Every guest on WildCamp is securely verified via OTP before booking.</p>
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="acc-item" data-img="https://images.unsplash.com/photo-1580519542036-ed47f3e42a1d?auto=format&w=800&q=80">
+            <div class="acc-header">
+              <div class="acc-dot"></div>
+              <h4>Simplified payments</h4>
+              <i class="fa-solid fa-chevron-down acc-arrow"></i>
+            </div>
+            <div class="acc-body">
+              <p>Receive timely, automated payouts directly to your bank account after every successful stay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="showcase-right reveal" style="--delay: 0.2s">
+        <div class="showcase-img-container">
+          <img id="showcase-img" src="/add-property.png" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&w=800&q=80'" alt="Feature Showcase">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="host-login-modal">
+    <div class="modal" id="login-modal-inner">
+      <button class="modal-close" onclick="closeModal('host-login-modal')"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div id="login-step-phone">
+        <div class="modal-header">
+          <i class="fa-solid fa-handshake"></i>
+          <h2>Partner with WildCamp</h2>
+        </div>
+        <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 24px;">Sign in to your owner dashboard</p>
+        
+        <form onsubmit="handleSendOtp(event)">
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <div style="display: flex; gap: 8px;">
+              <span style="padding: 12px 14px; background: #f3f4f6; border: 1.5px solid #e5e7eb; border-radius: 8px; color: #374151; font-weight: 600; font-size: 14px;">🇮🇳 +91</span>
+              <input type="tel" id="login-phone" placeholder="10-digit mobile number" maxlength="10" required style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px; outline: none;"/>
+            </div>
+          </div>
+          <button type="submit" class="btn-confirm" id="btn-send-otp">Send OTP</button>
+          
+          <div class="divider"><span>or continue with</span></div>
+          <div class="google-btn-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/api/hosts/auth/google" class="btn-google" style="margin-bottom: 0;">
+              <i class="fa-brands fa-google" style="margin-right:8px; color:#ea4335"></i> Continue with Google
+            </a>
+            <a href="/api/hosts/auth/facebook" class="btn-google" style="color:#fff; background-color:#1877f2; border:none; margin-bottom: 0;">
+              <i class="fa-brands fa-facebook" style="margin-right:8px;"></i> Continue with Facebook
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <div id="login-step-otp" style="display: none;">
+        <div class="modal-header">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h2>Enter OTP</h2>
+        </div>
+        <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 4px;">Sent to <strong id="display-phone"></strong></p>
+        <p style="text-align: center; margin-bottom: 20px;">
+          <button type="button" onclick="changePhoneNumber()" style="background: none; border: none; color: #2d6a4f; cursor: pointer; font-size: 13px; text-decoration: underline;">Change number</button>
+        </p>
+        <div id="dev-otp-box" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-flask" style="color: #16a34a; font-size: 14px;"></i>
+          <span style="font-size: 13px; color: #15803d;"><strong>Dev OTP:</strong> <span id="dev-otp-val" style="font-family: monospace; font-size: 20px; letter-spacing: 6px; font-weight: 700;"></span></span>
+        </div>
+        <form onsubmit="handleVerifyOtp(event)">
+          <div class="form-group">
+            <label>6-Digit OTP</label>
+            <input type="text" id="login-otp" inputmode="numeric" placeholder="● ● ● ● ● ●" maxlength="6" required style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 26px; letter-spacing: 10px; text-align: center; font-weight: 700; outline: none;"/>
+          </div>
+          <button type="submit" class="btn-confirm" id="btn-verify-otp">Verify & Access</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <i class="fa-solid fa-id-card"></i>
+        <h2>Host Profile</h2>
+      </div>
+      <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 24px;">Just a few more details to set up your account</p>
+      
+      <form onsubmit="handleCompleteProfile(event)">
+        <div class="form-group">
+          <label>Full Name <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="profile-name" placeholder="e.g. Rahul Sharma" required style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address <span style="color: #ef4444;">*</span></label>
+          <input type="email" id="profile-email" placeholder="you@example.com" required style="width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
+        </div>
+        <div class="form-group" id="profile-phone-group" style="display: none;">
+          <label>Mobile Number <span style="color: #ef4444;">*</span></label>
+          <div style="display: flex; gap: 8px;">
+            <span style="padding: 12px 14px; background: #f3f4f6; border: 1.5px solid #e5e7eb; border-radius: 8px; color: #374151; font-weight: 600; font-size: 14px;">🇮🇳 +91</span>
+            <input type="tel" id="profile-phone" placeholder="10-digit mobile number" maxlength="10" style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;"/>
+          </div>
+        </div>
+        <div class="form-group" id="profile-otp-group" style="display: none;">
+          <label>6-Digit OTP <span style="color: #ef4444;">*</span></label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="profile-otp" placeholder="Enter OTP" maxlength="6" style="flex: 1; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px; letter-spacing: 5px; text-align: center; font-weight: 700;"/>
+            <button type="button" class="btn-hero-secondary" style="padding: 0 16px; border-radius: 8px; font-size: 13px;" onclick="handleProfileSendOtp()" id="btn-profile-send-otp">Send OTP</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-confirm" id="btn-save-profile">Complete Sign Up</button>
+        <button type="button" onclick="performSignOut()" style="width: 100%; margin-top: 14px; padding: 10px; background: none; border: none; color: #9ca3af; font-size: 13px; cursor: pointer;">Sign out and go back</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/partner.js"></script>
+</body>
+</html>

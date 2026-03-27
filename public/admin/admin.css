@@ -277,7 +277,7 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); co
 }
 
 .sidebar.collapsed .sidebar-footer { padding: 16px 0; justify-content: center; }
-.sidebar.collapsed .admin-info, .sidebar.collapsed .btn-logout { }
+.sidebar.collapsed .admin-info, .sidebar.collapsed .btn-logout { opacity: 0; pointer-events: none; }
 
 .admin-info {
   display: flex;
@@ -1164,4 +1164,89 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); co
   .stat-cards { grid-template-columns: 1fr; }
   .facilities-checkboxes { grid-template-columns: 1fr; }
   .admin-toast { left: 16px; right: 16px; min-width: unset; }
+}
+/* ===== PROPERTY REQUESTS ===== */
+.status-badge.pending_approval { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.status-badge.rejected { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Modal Sizes */
+.modal-content.large { width: min(900px, 95vw); }
+
+.request-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.request-section {
+  margin-bottom: 24px;
+}
+
+.request-section h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.request-section h4 i { color: var(--primary); }
+
+.detail-item {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.detail-label {
+  font-weight: 700;
+  color: var(--text-light);
+  margin-right: 8px;
+}
+
+.detail-value {
+  color: var(--text);
+}
+
+.amenity-tag {
+  display: inline-block;
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin: 0 4px 4px 0;
+  border: 1px solid var(--border);
+}
+
+.tent-detail-card {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.tent-detail-card h5 {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.media-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.media-preview-item {
+  aspect-ratio: 1;
+  background: #eee;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #ccc;
 }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Location - Property Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43700",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cd4700",
+                        "primary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#380d00",
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5a4138",
+                        "outline": "#8f7066",
+                        "outline-variant": "#e3bfb2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#005ab7",
+                        "tertiary-fixed": "#d7e2ff",
+                        "success": "#2e7d32",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top App Bar -->
+    <header class="bg-[#f9f9f9] dark:bg-slate-950 docked full-width top-0 sticky z-40 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/property-basic-info.html'" class="text-primary hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-bold tracking-tight text-lg text-on-surface">Property Location</h1>
+            </div>
+            <div class="text-xl font-bold text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-32 max-w-4xl mx-auto">
+        <!-- Desktop Tabs Step Indicator -->
+        <div class="px-6 py-4 border-b border-surface-container-high overflow-x-auto hide-scrollbar hidden md:block">
+            <div class="flex items-center gap-6 text-sm font-semibold min-w-max">
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check_circle</span> Basic Info
+                </div>
+                <div class="flex items-center gap-2 text-primary border-b-2 border-primary pb-1 justify-center">
+                    <span class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center text-xs">2</span> Location
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">3</span> Amenities
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">4</span> Tents
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">5</span> Photos And Videos
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">6</span> Policies
+                </div>
+                <div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+                    <span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-xs text-on-surface">7</span> Finance & Legal
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-12 text-center max-w-lg mx-auto">
+            <div class="bg-surface-container-low rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-outline-variant/30 text-primary">
+                <span class="material-symbols-outlined text-4xl">location_on</span>
+            </div>
+            <h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface mb-2">Location Page Placeholder</h2>
+            <p class="text-on-surface-variant mb-8 text-sm leading-relaxed">This page is currently a placeholder because the Location design has not been implemented yet. To continue testing the flow, click "Save And Continue" below to proceed to the Amenities page.</p>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 z-40">
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+            <button onclick="window.location.href='/property-basic-info.html'" class="text-primary font-bold text-sm flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-xl transition-colors">
+                <span class="material-symbols-outlined text-lg">west</span> Previous
+            </button>
+            <div class="flex gap-4">
+                <button class="text-on-surface-variant font-bold text-sm px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+                <button onclick="saveLocationAndContinue()" class="bg-gradient-to-br from-primary to-primary-container hover:from-primary-container hover:to-primary text-white font-bold text-sm flex items-center gap-2 px-8 py-2.5 rounded shadow-sm transition-all focus:scale-95">
+                    Continue <span class="material-symbols-outlined text-lg">east</span>
+                </button>
+                <script>
+                function saveLocationAndContinue() {
+                    const data = {
+                        address: document.querySelector('input[type="text"]')?.value || 'Placeholder Address',
+                        city: document.querySelectorAll('input[type="text"]')[1]?.value || '',
+                        state: document.querySelector('select')?.value || '',
+                    };
+                    localStorage.setItem('wci_step_location', JSON.stringify(data));
+                    window.location.href = '/property-amenities.html';
+                }
+                </script>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

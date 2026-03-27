@@ -10,7 +10,7 @@ const API = '/api';
 let adminToken = localStorage.getItem('wci_admin_token') || '';
 
 const FACILITIES_LIST = [
-  { icon: 'fa-toilet',              label: 'Washroom'         },
+  { icon: 'fa-toilet',              label: 'Washtent'         },
   { icon: 'fa-droplet',             label: 'Hot Water'        },
   { icon: 'fa-fire',                label: 'Bonfire'          },
   { icon: 'fa-wifi',                label: 'WiFi'             },
@@ -122,6 +122,7 @@ async function bootApp() {
   await loadData();
   navigateTo('dashboard', document.querySelector('.nav-item'));
   updatePendingBadge();
+  updateRequestsBadge();
 }
 
 // ===== DATA =====
@@ -161,13 +162,22 @@ function navigateTo(view, linkEl) {
   if (target) target.classList.remove('hidden');
 
   // Breadcrumb
-  const labels = { dashboard: 'Dashboard', campsites: 'Campsites', 'add-campsite': 'Add Campsite', bookings: 'Bookings', inquiries: 'Inquiries', settings: 'Settings' };
+  const labels = { 
+    dashboard: 'Dashboard', 
+    campsites: 'Campsites', 
+    'add-campsite': 'Add Campsite', 
+    bookings: 'Bookings', 
+    inquiries: 'Inquiries', 
+    settings: 'Settings',
+    'property-requests': 'Property Requests'
+  };
   document.getElementById('breadcrumb-text').textContent = labels[view] || view;
 
   // Render per view
-  if (view === 'dashboard')    renderDashboard();
-  if (view === 'campsites')    renderCampsitesTable();
-  if (view === 'bookings')     renderBookingsTable(allBookings);
+  if (view === 'dashboard')         renderDashboard();
+  if (view === 'campsites')         renderCampsitesTable();
+  if (view === 'bookings')          renderBookingsTable(allBookings);
+  if (view === 'property-requests') renderRequestsTable();
   if (view === 'add-campsite' && !editingId) {
     resetForm();
     document.getElementById('form-view-title').textContent = 'Add New Campsite';
@@ -272,7 +282,7 @@ function renderCampsitesTable(list) {
           </div>
         </div>
       </td>
-      <td>${c.location || ''}, ${c.state || ''}</td>
+      <td>${typeof c.location === 'object' ? (c.location.address || c.location.city || '') : (c.location || '')}${c.state ? ', ' + c.state : ''}</td>
       <td><span class="type-badge ${(c.type||'').toLowerCase()}">${c.type || ''}</span></td>
       <td><strong>₹${(c.price||0).toLocaleString('en-IN')}</strong></td>
       <td>
@@ -349,7 +359,7 @@ function deleteCampsite(id) {
     } catch {
       showToast('Cannot connect to server.', 'error');
     }
-  });
+  }, 'Delete');
 }
 
 function editCampsite(id) {
@@ -702,6 +712,209 @@ function updatePendingBadge() {
   }
 }
 
+function updateRequestsBadge() {
+  const count = allCampsites.filter(c => c.status === 'pending_approval').length;
+  const badge = document.getElementById('requests-badge');
+  if (badge) {
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
+}
+
+// ===== PROPERTY REQUESTS =====
+let filteredRequests = [];
+
+function renderRequestsTable() {
+  const requests = allCampsites.filter(c => c.status === 'pending_approval');
+  filteredRequests = requests;
+  const tbody = document.getElementById('requests-tbody');
+  const empty = document.getElementById('requests-empty');
+
+  tbody.innerHTML = '';
+  
+  if (requests.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+
+  empty.classList.add('hidden');
+  
+  requests.forEach(req => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>
+        <div class="camp-name-cell">
+          <div class="camp-thumb" style="background-image: url('${req.image || ''}')"></div>
+          <div>
+            <div class="camp-title">${req.name}</div>
+            <div class="camp-area">${req.type || 'Tent'}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div style="font-weight: 600;">${req.onboardingData?.basicInfo?.propertyName || req.name}</div>
+      </td>
+      <td>${typeof req.location === 'object' ? (req.location.address || req.location.city || '—') : (req.location || '—')}</td>
+      <td>${req.submittedAt ? new Date(req.submittedAt).toLocaleDateString() : '—'}</td>
+      <td><span class="status-badge pending_approval">Pending Approval</span></td>
+      <td>
+        <div class="table-actions">
+          <button class="btn-icon view" title="View Details" onclick="viewRequestDetails('${req.id}')">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+          <button class="btn-icon edit" title="Approve" onclick="approveProperty('${req.id}')" style="color: var(--primary); border-color: var(--primary);">
+            <i class="fa-solid fa-check"></i>
+          </button>
+          <button class="btn-icon delete" title="Reject" onclick="rejectProperty('${req.id}')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function filterRequestsTable(query) {
+  const q = query.toLowerCase();
+  const rows = document.querySelectorAll('#requests-tbody tr');
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    row.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+function viewRequestDetails(id) {
+  const req = allCampsites.find(c => c.id === id);
+  if (!req) return;
+
+  const content = document.getElementById('request-details-content');
+  const o = req.onboardingData || {};
+  
+  content.innerHTML = `
+    <div class="request-details-grid">
+      <!-- Left Column: Basic & Location -->
+      <div>
+        <div class="request-section">
+          <h4><i class="fa-solid fa-info-circle"></i> Basic Info</h4>
+          <div class="detail-item"><span class="detail-label">Property Name:</span><span class="detail-value">${o.basicInfo?.propertyName || req.name}</span></div>
+          <div class="detail-item"><span class="detail-label">Property Type:</span><span class="detail-value">${o.basicInfo?.propertyType || req.type || 'Tent'}</span></div>
+          <div class="detail-item"><span class="detail-label">Description:</span><div class="detail-value" style="margin-top:5px; font-size: 0.85rem;">${o.basicInfo?.description || req.description || '—'}</div></div>
+        </div>
+        
+        <div class="request-section">
+          <h4><i class="fa-solid fa-location-dot"></i> Location</h4>
+          <div class="detail-item"><span class="detail-label">Address:</span><span class="detail-value">${o.location?.address || (typeof req.location === 'object' ? req.location.address : req.location) || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">City:</span><span class="detail-value">${o.location?.city || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">State:</span><span class="detail-value">${o.location?.state || req.state || '—'}</span></div>
+        </div>
+
+        <div class="request-section">
+          <h4><i class="fa-solid fa-star"></i> Amenities</h4>
+          <div class="detail-value">
+            ${(o.amenities?.selected || req.facilities || []).map(a => `<span class="amenity-tag">${a}</span>`).join('') || 'None selected'}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Tents & Policies -->
+      <div>
+        <div class="request-section">
+          <h4><i class="fa-solid fa-campground"></i> Tents (${(o.tents || []).length})</h4>
+          <div style="max-height: 200px; overflow-y: auto;">
+            ${(o.tents || []).map(t => `
+              <div class="tent-detail-card">
+                <h5>${t.type || 'Tent'}</h5>
+                <div class="detail-item" style="font-size: 0.8rem;"><span class="detail-label">Sleeps:</span> ${t.capacity || '—'} adults</div>
+                <div class="detail-item" style="font-size: 0.8rem;"><span class="detail-label">View:</span> ${t.view || '—'}</div>
+                <div class="detail-item" style="font-size: 0.8rem;"><span class="detail-label">Price:</span> ₹${t.price || req.price || '0'}/night</div>
+              </div>
+            `).join('') || 'No tents listed'}
+          </div>
+        </div>
+
+        <div class="request-section">
+          <h4><i class="fa-solid fa-shield-halved"></i> Policies</h4>
+          <div class="detail-item"><span class="detail-label">Check-in:</span><span class="detail-value">${o.policies?.checkIn || '12:00 PM'}</span></div>
+          <div class="detail-item"><span class="detail-label">Check-out:</span><span class="detail-value">${o.policies?.checkOut || '11:00 AM'}</span></div>
+          <div class="detail-item"><span class="detail-label">Cancellation:</span><span class="detail-value">${o.policies?.cancellation || req.cancelPolicy || 'Flexible'}</span></div>
+        </div>
+
+        <div class="request-section">
+          <h4><i class="fa-solid fa-images"></i> Media</h4>
+          <div class="detail-item"><span class="detail-label">Photos:</span><span class="detail-value">${o.media?.photoCount || 0} uploaded</span></div>
+          <div class="detail-item"><span class="detail-label">Videos:</span><span class="detail-value">${o.media?.videoCount || 0} uploaded</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('rm-approve-btn').onclick = () => approveProperty(req.id);
+  document.getElementById('rm-reject-btn').onclick = () => rejectProperty(req.id);
+
+  document.getElementById('request-modal').classList.remove('hidden');
+}
+
+function closeRequestModal() {
+  document.getElementById('request-modal').classList.add('hidden');
+}
+
+async function approveProperty(id) {
+  openConfirm('Approve Property?', 'This will make the property live for bookings.', async () => {
+    try {
+      const res = await fetch(`${API}/campsites/${id}`, {
+        method: 'PUT',
+        headers: { 
+          'Content-Type': 'application/json',
+          'x-admin-token': adminToken 
+        },
+        body: JSON.stringify({ status: 'active' })
+      });
+      
+      if (res.ok) {
+        showToast('Property approved and live!', 'success');
+        closeRequestModal();
+        await loadData();
+        renderRequestsTable();
+        updateRequestsBadge();
+      } else {
+        const err = await res.json();
+        showToast(err.error || 'Failed to approve property.', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error.', 'error');
+    }
+  }, 'Approve');
+}
+
+async function rejectProperty(id) {
+  openConfirm('Reject Property?', 'This property request will be marked as rejected.', async () => {
+    try {
+      const res = await fetch(`${API}/campsites/${id}`, {
+        method: 'PUT',
+        headers: { 
+          'Content-Type': 'application/json',
+          'x-admin-token': adminToken 
+        },
+        body: JSON.stringify({ status: 'rejected' })
+      });
+      
+      if (res.ok) {
+        showToast('Property request rejected.', 'info');
+        closeRequestModal();
+        await loadData();
+        renderRequestsTable();
+        updateRequestsBadge();
+      } else {
+        const err = await res.json();
+        showToast(err.error || 'Failed to reject property.', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error.', 'error');
+    }
+  }, 'Reject');
+}
+
 // ===== CLEAR DATA =====
 function clearAllData() {
   openConfirm('Clear All Data?', 'This will permanently delete all campsites and bookings.', async () => {
@@ -717,12 +930,24 @@ function clearAllData() {
     } catch {
       showToast('Cannot connect to server.', 'error');
     }
-  });
+  }, 'Delete');
 }
 
 // ===== CONFIRM MODAL =====
-function openConfirm(title, msg, cb) {
+function openConfirm(title, msg, cb, okText = 'Confirm') {
   confirmCb = cb;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.textContent = okText;
+  
+  // Set button style based on action
+  if (okText === 'Delete' || okText === 'Reject') {
+    okBtn.className = 'btn-danger';
+  } else if (okText === 'Approve') {
+    okBtn.className = 'btn-success';
+  } else {
+    okBtn.className = 'btn-primary';
+  }
+
   document.getElementById('confirm-title').textContent = title;
   document.getElementById('confirm-msg').textContent   = msg;
   document.getElementById('confirm-ok').onclick = () => { closeConfirm(); cb && cb(); };

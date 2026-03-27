@@ -35,10 +35,13 @@ router.get('/', (req, res) => {
   if (type)
     camps = camps.filter(c => c.type.toLowerCase() === type.toLowerCase());
   if (location)
-    camps = camps.filter(c =>
-      c.location.toLowerCase().includes(location.toLowerCase()) ||
-      c.state.toLowerCase().includes(location.toLowerCase())
-    );
+    camps = camps.filter(c => {
+      const locMatch = typeof c.location === 'object' 
+        ? (Object.values(c.location).join(' ').toLowerCase().includes(location.toLowerCase()))
+        : (c.location || '').toLowerCase().includes(location.toLowerCase());
+      const stateMatch = (c.state || '').toLowerCase().includes(location.toLowerCase());
+      return locMatch || stateMatch;
+    });
 
   res.json(camps);
 });

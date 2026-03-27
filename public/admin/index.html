@@ -68,6 +68,10 @@
           <i class="fa-solid fa-calendar-check"></i><span>Bookings</span>
           <span class="nav-badge" id="pending-badge">0</span>
         </a>
+        <a href="#" class="nav-item" onclick="navigateTo('property-requests', this)">
+          <i class="fa-solid fa-file-invoice"></i><span>Property Requests</span>
+          <span class="nav-badge" id="requests-badge">0</span>
+        </a>
         <a href="#" class="nav-item" onclick="navigateTo('inquiries', this)">
           <i class="fa-solid fa-message"></i><span>Inquiries</span>
         </a>
@@ -453,6 +457,40 @@
         </form>
       </section>
 
+      <!-- PROPERTY REQUESTS VIEW -->
+      <section class="view hidden" id="view-property-requests">
+        <div class="page-header">
+          <div>
+            <h1>Property Requests</h1>
+            <p>Review and approve new property submission requests from hosts.</p>
+          </div>
+        </div>
+
+        <div class="table-toolbar">
+          <input type="text" class="table-search" placeholder="🔍 Search requests…" oninput="filterRequestsTable(this.value)"/>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Host</th>
+                <th>Location</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requests-tbody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="requests-empty">
+            <i class="fa-solid fa-file-invoice"></i>
+            <p>No property requests found.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- BOOKINGS VIEW -->
       <section class="view hidden" id="view-bookings">
         <div class="page-header">
@@ -567,7 +605,7 @@
       <p id="confirm-msg">This action cannot be undone.</p>
       <div class="confirm-actions">
         <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
-        <button class="btn-danger" id="confirm-ok" onclick="closeConfirm()">Delete</button>
+        <button class="btn-danger" id="confirm-ok" onclick="closeConfirm()">Confirm</button>
       </div>
     </div>
   </div>
@@ -577,6 +615,25 @@
     <div class="confirm-box booking-detail-box">
       <button class="modal-x" onclick="closeBookingDetail()"><i class="fa-solid fa-xmark"></i></button>
       <div id="booking-detail-inner"></div>
+    </div>
+  </div>
+
+  <!-- REQUEST DETAIL MODAL -->
+  <div id="request-modal" class="modal hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2 id="rm-title">Property Request Details</h2>
+        <button class="close-modal" onclick="closeRequestModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="request-details-content">
+          <!-- Dynamic content from admin.js -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" id="rm-reject-btn">Reject Property</button>
+        <button class="btn-success" id="rm-approve-btn">Approve Property</button>
+      </div>
     </div>
   </div>
 

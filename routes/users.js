@@ -141,7 +141,7 @@ function issueTokenAndRedirect(req, res) {
     isProfileComplete: user.isProfileComplete ? '1' : '0',
     isNewUser:         needsSetup ? '1' : '0',
   });
-  res.redirect(`${CLIENT_URL}/auth/callback?${params.toString()}`);
+  res.redirect(`${CLIENT_URL}/guest-login.html?${params.toString()}`);
 }
 
 // Google Strategy
@@ -188,9 +188,9 @@ router.get('/auth/providers', (req, res) => {
 });
 
 router.get('/auth/google',            passport.authenticate('google',   { scope: ['profile', 'email'] }));
-router.get('/auth/google/callback',   passport.authenticate('google',   { failureRedirect: `${CLIENT_URL}/?oauth_error=google_failed` }),   issueTokenAndRedirect);
+router.get('/auth/google/callback',   passport.authenticate('google',   { failureRedirect: `${CLIENT_URL}/guest-login.html?oauth_error=google_failed` }),   issueTokenAndRedirect);
 router.get('/auth/facebook',          passport.authenticate('facebook', { scope: ['email'] }));
-router.get('/auth/facebook/callback', passport.authenticate('facebook', { failureRedirect: `${CLIENT_URL}/?oauth_error=facebook_failed` }), issueTokenAndRedirect);
+router.get('/auth/facebook/callback', passport.authenticate('facebook', { failureRedirect: `${CLIENT_URL}/guest-login.html?oauth_error=facebook_failed` }), issueTokenAndRedirect);
 
 // PUT /api/users/profile
 router.put('/profile', (req, res) => {

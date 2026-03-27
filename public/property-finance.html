@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Finance & Legal - Property Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a43700",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cd4700",
+                        "primary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#380d00",
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5a4138",
+                        "outline": "#8f7066",
+                        "outline-variant": "#e3bfb2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#005ab7",
+                        "tertiary-fixed": "#d7e2ff",
+                        "success": "#2e7d32",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#410002",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+        .upload-zone { transition: all 0.2s ease-in-out; }
+        .upload-zone.dragover { background-color: #ffdbcf; border-color: #a43700; }
+        .custom-radio {
+            appearance: none; background-color: #fff; margin: 0; font: inherit; color: currentColor;
+            width: 1.15em; height: 1.15em; border: 2px solid #8f7066; border-radius: 50%; display: grid; place-content: center;
+        }
+        .custom-radio::before {
+            content: ""; width: 0.65em; height: 0.65em; border-radius: 50%; transform: scale(0); transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em #a43700;
+        }
+        .custom-radio:checked::before { transform: scale(1); }
+        .custom-radio:checked { border-color: #a43700; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top App Bar -->
+    <header class="bg-[#f9f9f9] dark:bg-slate-950 docked full-width top-0 sticky z-40 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='/property-policies.html'" class="text-primary hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-bold tracking-tight text-lg text-on-surface">Finance & Legal</h1>
+            </div>
+            <div class="text-xl font-bold text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-40 max-w-4xl mx-auto">
+        <!-- Desktop Tabs Step Indicator -->
+        <div class="px-6 py-4 border-b border-surface-container-high overflow-x-auto hide-scrollbar hidden md:block">
+            <div class="flex items-center gap-6 text-sm font-semibold min-w-max">
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Basic Info</div>
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Location</div>
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Amenities</div>
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Tents</div>
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Photos And Videos</div>
+                <div class="flex items-center gap-2 text-success opacity-80 decoration-success cursor-pointer"><span class="material-symbols-outlined text-base">check_circle</span> Policies</div>
+                <div class="flex items-center gap-2 text-primary border-b-2 border-primary pb-1 justify-center"><span class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center text-xs">7</span> Finance & Legal</div>
+            </div>
+        </div>
+
+        <div class="px-6 py-8">
+            <h2 class="font-headline text-3xl font-extrabold tracking-tight mb-2 text-primary">Finance & Legal</h2>
+            <p class="text-on-surface-variant text-sm mb-8">Add finance & legal details for the new listing of your property.</p>
+
+            <div class="space-y-10">
+                
+                <!-- 1. Ownership Details -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-tertiary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[18px]">real_estate_agent</span>
+                        </span>
+                        <h3 class="text-xl font-bold font-headline text-on-surface">Ownership details</h3>
+                    </div>
+                    <p class="text-sm text-on-surface-variant font-medium mb-6 ml-11">Provide documents that proves your ownership</p>
+                    
+                    <div class="ml-11 space-y-8">
+                        <!-- Ownership Select -->
+                        <div class="max-w-md">
+                            <label class="block text-sm font-bold text-on-surface mb-1">Type of ownership does the property have?</label>
+                            <p class="text-xs text-on-surface-variant/70 mb-2">Choose the ownership type:</p>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-surface border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                    <option value="" disabled selected>Select ownership type</option>
+                                    <option>My Own property</option>
+                                    <option>My Spouse owns the property</option>
+                                    <option>My Parents / Grand Parents own the property</option>
+                                    <option>My Sibling / Cousin owns the property</option>
+                                    <option>My friend owns the property</option>
+                                    <option>I have taken property for Revenue Management</option>
+                                    <option>Lease Property</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                            </div>
+                        </div>
+
+                        <!-- Address Reminder Block -->
+                        <div>
+                            <label class="block text-sm font-bold text-on-surface mb-2">Upload the registration document of the property</label>
+                            <p class="text-xs text-on-surface-variant mb-4 font-medium flex items-center gap-1.5 bg-tertiary-fixed text-[#001b3d] px-3 py-2 rounded border border-tertiary/20">
+                                <span class="material-symbols-outlined text-[16px]">info</span>
+                                The address on the registration document should match with the property address
+                            </p>
+                            
+                            <div class="bg-surface-container p-4 rounded-lg flex items-start justify-between border border-outline-variant/30">
+                                <div>
+                                    <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Your property address:</p>
+                                    <p class="text-sm font-medium text-on-surface">123 Tranquil Heights, Manali-Leh Highway, Manali, Himachal Pradesh 175131</p>
+                                </div>
+                                <button onclick="alert('Redirecting to Location tab later to fix address!')" class="text-primary hover:bg-primary/10 rounded px-2 py-1 text-sm font-bold flex items-center gap-1 transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">edit</span> Edit
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Document Upload Zone -->
+                        <div id="doc-upload-zone" class="upload-zone relative border-2 border-dashed border-outline-variant/60 rounded-xl bg-surface-container-low p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container hover:border-primary/50 text-center transition-all min-h-[220px]">
+                            <input type="file" id="doc-file-input" accept=".pdf, .png, .jpg, .jpeg" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            
+                            <!-- Initial State -->
+                            <div id="doc-upload-initial">
+                                <div class="bg-white p-4 rounded-full shadow-sm mb-4 border border-outline-variant/30 inline-flex">
+                                    <span class="material-symbols-outlined text-4xl text-primary">upload_file</span>
+                                </div>
+                                <h4 class="font-bold text-lg text-on-surface">Drag & Drop the Registration Document</h4>
+                                <p class="text-sm text-on-surface-variant/70 my-2">or <b>click here</b> to upload</p>
+                                <p class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-full inline-block mt-2">Upload PDF/PNG/JPG/JPEG files of up to 15 MB</p>
+                            </div>
+
+                            <!-- Success/Preview State (Hidden by default) -->
+                            <div id="doc-upload-success" class="hidden flex flex-col items-center">
+                                <div class="bg-success/10 p-3 rounded-full mb-3 text-success">
+                                    <span class="material-symbols-outlined text-4xl">task</span>
+                                </div>
+                                <p class="font-bold text-on-surface text-lg" id="doc-filename">document.pdf</p>
+                                <button type="button" onclick="removeDoc(event)" class="text-error font-bold text-sm mt-3 hover:underline">Remove Document</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Banking Details -->
+                <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden">
+                    <!-- Section Header -->
+                    <div class="px-6 md:px-8 py-5 flex items-center justify-between border-b border-surface-container-high bg-surface-container-lowest z-10 relative">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-[#d14b1a] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                                <span class="material-symbols-outlined text-[18px]">account_balance</span>
+                            </span>
+                            <h3 class="text-xl font-bold font-headline text-on-surface">Banking Details</h3>
+                        </div>
+                        <button id="add-bank-btn" onclick="toggleBankForm()" class="bg-surface border border-outline-variant text-primary font-bold px-4 py-1.5 rounded-lg hover:bg-primary/5 transition-colors flex items-center gap-1 shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">add</span> Add
+                        </button>
+                    </div>
+
+                    <!-- Warning Label (Visible when Empty) -->
+                    <div id="bank-warning" class="px-6 md:px-8 py-4 bg-error-container text-on-error-container text-sm font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">warning</span>
+                        Incomplete details! Please fill in all the fields to continue.
+                    </div>
+
+                    <!-- The Form (Hidden by default) -->
+                    <div id="banking-form" class="hidden p-6 md:p-8 pt-6 space-y-8 bg-surface-container-lowest">
+                        <p class="text-sm font-bold text-on-surface tracking-wide uppercase border-b border-surface-container-high pb-2">Enter Bank, PAN & GST Details</p>
+
+                        <div class="space-y-6">
+                            <h4 class="font-bold text-primary">Bank Details</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface mb-2">Account Number</label>
+                                    <input type="text" placeholder="Enter Account Number" class="w-full bg-surface border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface mb-2">Re-enter Account Number</label>
+                                    <input type="text" placeholder="Enter Account Number" class="w-full bg-surface border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface mb-2">IFSC Code</label>
+                                    <input type="text" placeholder="Enter IFSC Code" class="w-full bg-surface border border-outline-variant/60 rounded-lg px-4 py-3 text-sm uppercase focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-on-surface mb-2">Bank Name</label>
+                                    <div class="relative">
+                                        <select class="w-full appearance-none bg-surface border border-outline-variant/60 rounded-lg px-4 py-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                                            <option value="" disabled selected>Select</option>
+                                            <option>State Bank of India</option>
+                                            <option>HDFC Bank</option>
+                                            <option>ICICI Bank</option>
+                                            <option>Punjab National Bank</option>
+                                            <option>Axis Bank</option>
+                                            <option>Bank of Baroda</option>
+                                        </select>
+                                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-surface-container-high">
+
+                        <div class="space-y-8">
+                            <!-- PAN Details -->
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface mb-2">Enter PAN</label>
+                                <input type="text" placeholder="ABCDE1234F" class="w-full md:w-1/2 bg-surface-container border border-outline-variant/40 rounded-lg px-4 py-3 text-sm uppercase text-on-surface font-semibold focus:border-primary outline-none" value="ABCDE1234F" readonly>
+                                <p class="text-xs text-on-surface-variant font-medium mt-1.5 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px]">info</span> Your PAN will be filled in automatically based on profile
+                                </p>
+                            </div>
+
+                            <!-- GST Details -->
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface mb-3">Do you have a GSTIN?</label>
+                                <div class="flex gap-6 mb-4">
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="has_gst" value="yes" class="custom-radio" onchange="toggleField('gst-input-group', true)"> <span class="text-sm font-medium">Yes</span></label>
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="has_gst" value="no" class="custom-radio" onchange="toggleField('gst-input-group', false)" checked> <span class="text-sm font-medium">No</span></label>
+                                </div>
+                                <div id="gst-input-group" class="hidden max-w-md bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Enter GSTIN</label>
+                                    <input type="text" placeholder="Enter the 15-digit GSTIN" maxlength="15" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm uppercase focus:border-primary outline-none">
+                                </div>
+                            </div>
+
+                            <!-- TAN Details -->
+                            <div>
+                                <label class="block text-sm font-bold text-on-surface mb-3">Do you have a TAN?</label>
+                                <div class="flex gap-6 mb-4">
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="has_tan" value="yes" class="custom-radio" onchange="toggleField('tan-input-group', true)"> <span class="text-sm font-medium">Yes</span></label>
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="has_tan" value="no" class="custom-radio" onchange="toggleField('tan-input-group', false)" checked> <span class="text-sm font-medium">No</span></label>
+                                </div>
+                                <div id="tan-input-group" class="hidden max-w-md bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Enter TAN</label>
+                                    <input type="text" placeholder="Enter 12-digit TAN" maxlength="12" class="w-full bg-white border border-outline-variant/60 rounded-lg px-4 py-2.5 text-sm uppercase focus:border-primary outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 z-40">
+        <!-- Not-logged-in error banner -->
+        <div id="submit-error-msg" class="hidden bg-red-50 border-t border-red-200 px-6 py-3 flex items-center gap-3 text-sm text-red-700 font-medium">
+            <span class="material-symbols-outlined text-[18px] text-red-600">error</span>
+            You are not logged in! Please <a href="/partner.html" class="underline font-bold text-red-700">sign in via the Partner Portal</a> first, then start the onboarding flow.
+        </div>
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+            <button onclick="window.location.href='/property-policies.html'" class="text-primary font-bold text-sm flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-xl transition-colors">
+                <span class="material-symbols-outlined text-lg">west</span> Previous
+            </button>
+            <div class="flex gap-2 sm:gap-4">
+                <button onclick="cancelOnboarding()" class="text-on-surface-variant font-bold text-sm px-2 sm:px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+                <button id="submit-btn" onclick="submitProperty()" class="bg-gradient-to-br from-success to-green-800 hover:from-green-800 text-white font-bold text-sm flex items-center gap-2 px-4 sm:px-8 py-2.5 rounded shadow-xl transition-all hover:shadow-2xl focus:scale-95">
+                    Submit Property <span class="material-symbols-outlined text-lg">check_circle</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+    <style>
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+
+
+    <!-- SUCCESS OVERLAY -->
+    <div id="success-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-md z-[200] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-10 flex flex-col items-center text-center animate-pop-in">
+            <div class="relative mb-6">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-6xl text-green-600" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 48">check_circle</span>
+                </div>
+                <div class="absolute -top-1 -right-1">
+                    <span class="material-symbols-outlined text-yellow-500 text-3xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">star</span>
+                </div>
+            </div>
+            <h2 class="text-2xl font-extrabold font-headline text-on-surface mb-2">Property Submitted! 🎉</h2>
+            <p class="text-on-surface-variant text-sm mb-2" id="success-property-name"></p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 mb-6 w-full text-left">
+                <div class="flex items-center gap-2 font-bold text-amber-800 mb-1">
+                    <span class="material-symbols-outlined text-[18px]">schedule</span> Pending Approval
+                </div>
+                <p class="text-xs text-amber-700">Our team will review your listing and contact you within <b>2–3 business days</b>. A confirmation email has been sent to your registered address.</p>
+            </div>
+            <p class="text-xs text-on-surface-variant mb-6">You can track the status of your submission in your Partner Dashboard.</p>
+            <button onclick="window.location.href='/partner-dashboard.html'" class="w-full bg-primary hover:bg-primary-container text-white font-bold py-3 rounded-xl transition-colors shadow-md">
+                Go to My Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== FILE UPLOAD LOGIC =====
+        const uploadZone = document.getElementById('doc-upload-zone');
+        const fileInput = document.getElementById('doc-file-input');
+        const initialUI = document.getElementById('doc-upload-initial');
+        const successUI = document.getElementById('doc-upload-success');
+        const filenameLabel = document.getElementById('doc-filename');
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); }, false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, (e) => { e.preventDefault(); uploadZone.classList.remove('dragover'); }, false);
+        });
+
+        uploadZone.addEventListener('drop', (e) => handleFile(e.dataTransfer.files[0]));
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if(!file) return;
+            if(file.size > 15 * 1024 * 1024) { alert(`File size exceeds 15MB limit.`); return; }
+            initialUI.classList.add('hidden');
+            successUI.classList.remove('hidden');
+            filenameLabel.innerText = file.name;
+        }
+
+        function removeDoc(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileInput.value = '';
+            initialUI.classList.remove('hidden');
+            successUI.classList.add('hidden');
+        }
+
+        // ===== BANKING FORM LOGIC =====
+        let bankFormOpen = false;
+        function toggleBankForm() {
+            const form = document.getElementById('banking-form');
+            const warning = document.getElementById('bank-warning');
+            const btn = document.getElementById('add-bank-btn');
+
+            bankFormOpen = !bankFormOpen;
+            
+            if(bankFormOpen) {
+                form.classList.remove('hidden');
+                warning.classList.add('hidden');
+                btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">close</span> Close`;
+                btn.classList.replace('text-primary', 'text-on-surface-variant');
+            } else {
+                form.classList.add('hidden');
+                warning.classList.remove('hidden');
+                btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">add</span> Add`;
+                btn.classList.replace('text-on-surface-variant', 'text-primary');
+            }
+        }
+
+        function toggleField(groupId, show) {
+            const el = document.getElementById(groupId);
+            if(show) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        }
+
+        // ===== PROPERTY SUBMISSION =====
+        async function submitProperty() {
+            const btn = document.getElementById('submit-btn');
+
+            // 4. Check auth token — use partner dashboard token
+            const token = localStorage.getItem('host_token');
+            if (!token) {
+                // Show a visible in-page message instead of relying on alert
+                const errDiv = document.getElementById('submit-error-msg');
+                if (errDiv) {
+                    errDiv.classList.remove('hidden');
+                    errDiv.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('⚠️ You are not logged in!\n\nPlease go to the Partner Portal and sign in first, then come back to complete your property submission.');
+                }
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined text-lg" style="animation:spin 1s linear infinite">progress_activity</span> Submitting…`;
+
+            try {
+                // 1. Collect finance data from the current page
+                const financeData = {
+                    ownershipType: document.querySelector('select')?.value || '',
+                    hasBankDetails: bankFormOpen,
+                };
+
+                // 2. Gather all data saved from previous pages in localStorage
+                const basicInfo    = JSON.parse(localStorage.getItem('wci_step_basicinfo')  || '{}');
+                const locationData = JSON.parse(localStorage.getItem('wci_step_location')   || '{}');
+                const amenities    = JSON.parse(localStorage.getItem('wci_step_amenities')  || '{}');
+                const tents        = JSON.parse(localStorage.getItem('wci_step_tents')       || '[]');
+                const media        = JSON.parse(localStorage.getItem('wci_step_media')       || '{}');
+                const policies     = JSON.parse(localStorage.getItem('wci_step_policies')    || '{}');
+
+                // Fallback: if basicInfo has no name (user jumped directly here),
+                // use a placeholder so the API doesn't reject it
+                if (!basicInfo.propertyName) {
+                    basicInfo.propertyName = 'My Property';
+                }
+
+                // 3. Build the full onboarding payload
+                const payload = {
+                    basicInfo,
+                    location: locationData,
+                    amenities,
+                    tents,
+                    media,
+                    policies,
+                    finance: financeData,
+                };
+
+                const res = await fetch('/api/hosts/properties', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-user-token': token,
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || 'Submission failed. Please try again.');
+                }
+
+                // 5. Success! Show overlay and clear draft data
+                const propertyName = basicInfo.propertyName || data.name || 'Your Property';
+                document.getElementById('success-property-name').textContent = `"${propertyName}" has been submitted for review.`;
+
+                const overlay = document.getElementById('success-overlay');
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+
+                // Clear all localStorage draft data
+                ['wci_step_basicinfo','wci_step_location','wci_step_amenities','wci_step_tents','wci_step_media','wci_step_policies'].forEach(k => localStorage.removeItem(k));
+
+            } catch (err) {
+                console.error('Submission error:', err);
+                alert('❌ Error: ' + err.message);
+                btn.disabled = false;
+                btn.innerHTML = `Submit Property <span class="material-symbols-outlined text-lg">check_circle</span>`;
+            }
+        }
+
+        function cancelOnboarding() {
+            if(confirm('Are you sure you want to cancel? Your progress will be lost.')) {
+                ['wci_step_basicinfo','wci_step_location','wci_step_amenities','wci_step_tents','wci_step_media','wci_step_policies'].forEach(k => localStorage.removeItem(k));
+                window.location.href = '/partner-dashboard.html';
+            }
+        }
+    </script>
+    <style>
+        @keyframes pop-in {
+            from { opacity: 0; transform: scale(0.85) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in { animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    </style>
+</body>
+</html>
+

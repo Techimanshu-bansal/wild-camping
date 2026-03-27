@@ -36,12 +36,30 @@
       "Night Sky Photography"
     ],
     "facilities": [
-      { "icon": "fa-toilet",    "label": "Shared Washroom" },
-      { "icon": "fa-fire",      "label": "Bonfire Nightly" },
-      { "icon": "fa-sun",       "label": "Solar Lighting"  },
-      { "icon": "fa-kit-medical","label": "First Aid"      },
-      { "icon": "fa-car",       "label": "Free Parking"    },
-      { "icon": "fa-bowl-food", "label": "Meals Included"  }
+      {
+        "icon": "fa-toilet",
+        "label": "Shared Washroom"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Bonfire Nightly"
+      },
+      {
+        "icon": "fa-sun",
+        "label": "Solar Lighting"
+      },
+      {
+        "icon": "fa-kit-medical",
+        "label": "First Aid"
+      },
+      {
+        "icon": "fa-car",
+        "label": "Free Parking"
+      },
+      {
+        "icon": "fa-bowl-food",
+        "label": "Meals Included"
+      }
     ],
     "weather": "Daytime: 10–22°C · Nights: −2 to 8°C. Carry warm layers, fleece jacket & a windcheater year-round.",
     "tips": [
@@ -92,12 +110,30 @@
       "Beach Volleyball"
     ],
     "facilities": [
-      { "icon": "fa-toilet",   "label": "Shared Washroom" },
-      { "icon": "fa-droplet",  "label": "Hot Water"       },
-      { "icon": "fa-fire",     "label": "Bonfire Nightly" },
-      { "icon": "fa-wifi",     "label": "Basic WiFi"      },
-      { "icon": "fa-car",      "label": "Parking"         },
-      { "icon": "fa-bowl-food","label": "All Meals"       }
+      {
+        "icon": "fa-toilet",
+        "label": "Shared Washroom"
+      },
+      {
+        "icon": "fa-droplet",
+        "label": "Hot Water"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Bonfire Nightly"
+      },
+      {
+        "icon": "fa-wifi",
+        "label": "Basic WiFi"
+      },
+      {
+        "icon": "fa-car",
+        "label": "Parking"
+      },
+      {
+        "icon": "fa-bowl-food",
+        "label": "All Meals"
+      }
     ],
     "weather": "Daytime: 15–30°C · Nights: 8–18°C. Lightweight clothes + one warm layer for evenings.",
     "tips": [
@@ -148,12 +184,30 @@
       "Village Homestay Walk"
     ],
     "facilities": [
-      { "icon": "fa-temperature-arrow-up","label": "Heated Tent"       },
-      { "icon": "fa-toilet",             "label": "Attached Washroom"  },
-      { "icon": "fa-sun",                "label": "Solar Power"         },
-      { "icon": "fa-kit-medical",        "label": "O₂ Cylinder"        },
-      { "icon": "fa-fire",               "label": "Bonfire"            },
-      { "icon": "fa-bowl-food",          "label": "All Meals"          }
+      {
+        "icon": "fa-temperature-arrow-up",
+        "label": "Heated Tent"
+      },
+      {
+        "icon": "fa-toilet",
+        "label": "Attached Washroom"
+      },
+      {
+        "icon": "fa-sun",
+        "label": "Solar Power"
+      },
+      {
+        "icon": "fa-kit-medical",
+        "label": "O₂ Cylinder"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Bonfire"
+      },
+      {
+        "icon": "fa-bowl-food",
+        "label": "All Meals"
+      }
     ],
     "weather": "Daytime: 5–20°C · Nights: −5 to 2°C. Heavy woolens, thermals, and quality sleeping bag are essential.",
     "tips": [
@@ -204,12 +258,30 @@
       "Spice Garden Walk"
     ],
     "facilities": [
-      { "icon": "fa-toilet",  "label": "Shared Washroom" },
-      { "icon": "fa-droplet", "label": "Hot Water"       },
-      { "icon": "fa-fire",    "label": "Bonfire"         },
-      { "icon": "fa-leaf",    "label": "Nature Trails"   },
-      { "icon": "fa-car",     "label": "Parking"         },
-      { "icon": "fa-mug-hot", "label": "Fresh Coffee"    }
+      {
+        "icon": "fa-toilet",
+        "label": "Shared Washroom"
+      },
+      {
+        "icon": "fa-droplet",
+        "label": "Hot Water"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Bonfire"
+      },
+      {
+        "icon": "fa-leaf",
+        "label": "Nature Trails"
+      },
+      {
+        "icon": "fa-car",
+        "label": "Parking"
+      },
+      {
+        "icon": "fa-mug-hot",
+        "label": "Fresh Coffee"
+      }
     ],
     "weather": "Daytime: 15–28°C · Nights: 10–18°C. Light woolens for evenings. Heavy rains June–September.",
     "tips": [
@@ -261,12 +333,30 @@
       "Nature Photography"
     ],
     "facilities": [
-      { "icon": "fa-snowflake",      "label": "Air Conditioning"  },
-      { "icon": "fa-toilet",         "label": "Attached Washroom" },
-      { "icon": "fa-wifi",           "label": "High-Speed WiFi"   },
-      { "icon": "fa-bell-concierge", "label": "Butler Service"    },
-      { "icon": "fa-fire",           "label": "Private Bonfire"   },
-      { "icon": "fa-car",            "label": "Parking + Pickup"  }
+      {
+        "icon": "fa-snowflake",
+        "label": "Air Conditioning"
+      },
+      {
+        "icon": "fa-toilet",
+        "label": "Attached Washroom"
+      },
+      {
+        "icon": "fa-wifi",
+        "label": "High-Speed WiFi"
+      },
+      {
+        "icon": "fa-bell-concierge",
+        "label": "Butler Service"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Private Bonfire"
+      },
+      {
+        "icon": "fa-car",
+        "label": "Parking + Pickup"
+      }
     ],
     "weather": "Daytime: 20–38°C · Nights: 10–22°C. Light cotton clothes + full-sleeve shirts against insects.",
     "tips": [
@@ -317,12 +407,30 @@
       "Village Culture Walk"
     ],
     "facilities": [
-      { "icon": "fa-wind",     "label": "Desert Cooler"    },
-      { "icon": "fa-toilet",   "label": "Attached Washroom"},
-      { "icon": "fa-fire",     "label": "Campfire"         },
-      { "icon": "fa-music",    "label": "Folk Evenings"    },
-      { "icon": "fa-car",      "label": "Pickup from City" },
-      { "icon": "fa-bowl-food","label": "Meals Included"   }
+      {
+        "icon": "fa-wind",
+        "label": "Desert Cooler"
+      },
+      {
+        "icon": "fa-toilet",
+        "label": "Attached Washroom"
+      },
+      {
+        "icon": "fa-fire",
+        "label": "Campfire"
+      },
+      {
+        "icon": "fa-music",
+        "label": "Folk Evenings"
+      },
+      {
+        "icon": "fa-car",
+        "label": "Pickup from City"
+      },
+      {
+        "icon": "fa-bowl-food",
+        "label": "Meals Included"
+      }
     ],
     "weather": "Oct–Mar: Daytime 15–28°C · Nights 4–12°C. Carry a warm shawl/jacket — nights are cold!",
     "tips": [
@@ -334,5 +442,153 @@
     "cancelPolicy": "Free cancellation up to 48 hours before check-in. Full charge within 24 hours.",
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "camp_d80daf97",
+    "hostId": "5559c3c9-520d-4c99-ad17-9d73300ce078",
+    "name": "My Property",
+    "location": {
+      "address": "Placeholder Address",
+      "city": "",
+      "state": ""
+    },
+    "state": "",
+    "type": "Select Rating",
+    "price": 0,
+    "capacity": "2 Campers",
+    "area": "",
+    "altitude": "",
+    "difficulty": "Easy",
+    "bestSeason": "",
+    "nearestCity": "",
+    "rating": 0,
+    "reviews": 0,
+    "status": "active",
+    "featured": "no",
+    "image": "https://images.unsplash.com/photo-1534880606858-29b0e8a24e8d?w=900",
+    "description": "",
+    "included": [],
+    "activities": [],
+    "facilities": [
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    "weather": "",
+    "tips": [],
+    "cancelPolicy": "Flexible",
+    "onboardingData": {
+      "basicInfo": {
+        "propertyName": "My Property",
+        "propertyType": "Select Rating",
+        "description": ""
+      },
+      "location": {
+        "address": "Placeholder Address",
+        "city": "",
+        "state": ""
+      },
+      "amenities": {
+        "selected": [
+          "No",
+          "No",
+          "No",
+          "No"
+        ]
+      },
+      "tents": [],
+      "media": {
+        "photoCount": 0,
+        "videoCount": 0
+      },
+      "policies": {
+        "checkIn": "12:00",
+        "checkOut": "12:00",
+        "customPolicy": "",
+        "cancellation": "Flexible"
+      },
+      "finance": {
+        "ownershipType": "",
+        "hasBankDetails": false
+      }
+    },
+    "submittedAt": "2026-03-27T13:27:33.262Z",
+    "createdAt": "2026-03-27T13:27:33.262Z",
+    "updatedAt": "2026-03-27T13:35:49.190Z"
+  },
+  {
+    "id": "camp_53bcee5a",
+    "hostId": "5559c3c9-520d-4c99-ad17-9d73300ce078",
+    "name": "jksdfghsjkdgh",
+    "location": {
+      "address": "Placeholder Address",
+      "city": "",
+      "state": ""
+    },
+    "state": "",
+    "type": "Select Rating",
+    "price": 0,
+    "capacity": "2 Campers",
+    "area": "",
+    "altitude": "",
+    "difficulty": "Easy",
+    "bestSeason": "",
+    "nearestCity": "",
+    "rating": 0,
+    "reviews": 0,
+    "status": "active",
+    "featured": "no",
+    "image": "https://images.unsplash.com/photo-1534880606858-29b0e8a24e8d?w=900",
+    "description": "",
+    "included": [],
+    "activities": [],
+    "facilities": [
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    "weather": "",
+    "tips": [],
+    "cancelPolicy": "Flexible",
+    "onboardingData": {
+      "basicInfo": {
+        "propertyName": "jksdfghsjkdgh",
+        "propertyType": "Select Rating",
+        "description": ""
+      },
+      "location": {
+        "address": "Placeholder Address",
+        "city": "",
+        "state": ""
+      },
+      "amenities": {
+        "selected": [
+          "No",
+          "No",
+          "No",
+          "No"
+        ]
+      },
+      "tents": [],
+      "media": {
+        "photoCount": 0,
+        "videoCount": 0
+      },
+      "policies": {
+        "checkIn": "12:00",
+        "checkOut": "12:00",
+        "customPolicy": "",
+        "cancellation": "Flexible"
+      },
+      "finance": {
+        "ownershipType": "",
+        "hasBankDetails": false
+      }
+    },
+    "submittedAt": "2026-03-27T13:49:59.277Z",
+    "createdAt": "2026-03-27T13:49:59.277Z",
+    "updatedAt": "2026-03-27T13:50:28.836Z"
   }
 ]

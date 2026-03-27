@@ -1,5 +1,5 @@
 // ===== STATE =====
-let selectedRoom = { name: '', price: 0, type: '' };
+let selectedTent = { name: '', price: 0, type: '' };
 
 // ===== SET DEFAULT DATES =====
 (function setDefaultDates() {
@@ -43,10 +43,10 @@ document.addEventListener('keydown', e => {
 });
 
 // ===== FILTER ROOMS =====
-function filterRooms(type, btn) {
+function filterTents(type, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('.room-card').forEach(card => {
+  document.querySelectorAll('.tent-card').forEach(card => {
     if (type === 'all' || card.dataset.type === type) {
       card.classList.remove('hidden');
       card.style.animation = 'none';
@@ -57,8 +57,59 @@ function filterRooms(type, btn) {
   });
 }
 
+// ===== PLACES AUTOCOMPLETE =====
+(function initPlacesAutocomplete() {
+  const input    = document.getElementById('destination');
+  const dropdown = document.getElementById('places-dropdown');
+  if (!input || !dropdown) return;
+  let debounceTimer = null;
+
+  input.addEventListener('input', function () {
+    const val = this.value.trim();
+    clearTimeout(debounceTimer);
+    if (val.length < 2) { dropdown.classList.remove('show'); return; }
+    debounceTimer = setTimeout(() => fetchPlaces(val), 300);
+  });
+
+  async function fetchPlaces(query) {
+    dropdown.innerHTML = '<div class="places-item places-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Searching...</div>';
+    dropdown.classList.add('show');
+    try {
+      const res  = await fetch('/api/places/autocomplete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input: query }),
+      });
+      const data = await res.json();
+      if (!data.suggestions || data.suggestions.length === 0) {
+        dropdown.innerHTML = '<div class="places-item places-loading">No results found</div>';
+        return;
+      }
+      dropdown.innerHTML = '';
+      data.suggestions.slice(0, 5).forEach(s => {
+        const pp   = s.placePrediction;
+        const main = pp?.structuredFormat?.mainText?.text || pp?.text?.text || '';
+        const sec  = pp?.structuredFormat?.secondaryText?.text || '';
+        const item = document.createElement('div');
+        item.className = 'places-item';
+        item.innerHTML = `<i class="fa-solid fa-location-dot places-icon"></i><div><div class="places-main">${main}</div>${sec ? '<div class="places-sec">' + sec + '</div>' : ''}</div>`;
+        item.addEventListener('mousedown', () => {
+          input.value = main;
+          dropdown.classList.remove('show');
+        });
+        dropdown.appendChild(item);
+      });
+    } catch {
+      dropdown.innerHTML = '<div class="places-item places-loading">Error fetching suggestions</div>';
+    }
+  }
+
+  input.addEventListener('blur', () => setTimeout(() => dropdown.classList.remove('show'), 200));
+  input.addEventListener('focus', () => { if (dropdown.children.length > 0 && input.value.trim().length >= 2) dropdown.classList.add('show'); });
+})();
+
 // ===== SEARCH ROOMS =====
-function searchRooms() {
+function searchTents() {
   const dest     = document.getElementById('destination').value.trim();
   const checkin  = document.getElementById('checkin').value;
   const checkout = document.getElementById('checkout').value;
@@ -67,22 +118,22 @@ function searchRooms() {
   if (!checkin || !checkout) { showToast('⚠️ Please select check-in and check-out dates.'); return; }
   if (new Date(checkout) <= new Date(checkin)) { showToast('⚠️ Check-out must be after check-in.'); return; }
   showToast(`🔍 Searching campsites in ${dest} for ${guests}...`);
-  setTimeout(() => { document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' }); }, 800);
+  setTimeout(() => { document.getElementById('tents').scrollIntoView({ behavior: 'smooth' }); }, 800);
 }
 
 // ===== BOOK ROOM =====
-function bookRoom(name, price, type) {
-  selectedRoom = { name, price, type };
+function bookTent(name, price, type) {
+  selectedTent = { name, price, type };
   const checkin  = document.getElementById('checkin').value;
   const checkout = document.getElementById('checkout').value;
   const guests   = document.getElementById('guests').value;
   if (checkin)  document.getElementById('modal-checkin').value  = checkin;
   if (checkout) document.getElementById('modal-checkout').value = checkout;
   if (guests)   document.getElementById('modal-guests').value   = guests;
-  document.getElementById('selected-room-info').innerHTML = `
-    <div><div class="room-name">${name}</div></div>
-    <span class="room-type-badge">${type}</span>
-    <div class="room-price-tag">&#8377;${price.toLocaleString('en-IN')}<small style="font-size:0.7rem;font-weight:500;color:#888">/night</small></div>
+  document.getElementById('selected-tent-info').innerHTML = `
+    <div><div class="tent-name">${name}</div></div>
+    <span class="tent-type-badge">${type}</span>
+    <div class="tent-price-tag">&#8377;${price.toLocaleString('en-IN')}<small style="font-size:0.7rem;font-weight:500;color:#888">/night</small></div>
   `;
   updatePriceSummary();
   openModal('booking-modal');
@@ -97,12 +148,12 @@ function updatePriceSummary() {
     const diff = (new Date(checkout) - new Date(checkin)) / (1000 * 60 * 60 * 24);
     if (diff > 0) nights = diff;
   }
-  const subtotal = selectedRoom.price * nights;
+  const subtotal = selectedTent.price * nights;
   const tax      = Math.round(subtotal * 0.18);
   const total    = subtotal + tax;
   const inr      = n => '\u20B9' + n.toLocaleString('en-IN');
   document.getElementById('price-summary').innerHTML = `
-    <div class="summary-row"><span>${inr(selectedRoom.price)} × ${nights} night${nights > 1 ? 's' : ''}</span><span>${inr(subtotal)}</span></div>
+    <div class="summary-row"><span>${inr(selectedTent.price)} × ${nights} night${nights > 1 ? 's' : ''}</span><span>${inr(subtotal)}</span></div>
     <div class="summary-row"><span>GST & Fees (18%)</span><span>${inr(tax)}</span></div>
     <div class="summary-total"><span>Total</span><span>${inr(total)}</span></div>
   `;
@@ -125,13 +176,13 @@ async function submitBooking(e) {
   try {
     const res = await fetch('/api/bookings', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fname, lname, email, phone, campsite: selectedRoom.name, campId: selectedRoom.id || '', checkin, checkout, guests, requests, price: selectedRoom.price }),
+      body: JSON.stringify({ fname, lname, email, phone, campsite: selectedTent.name, campId: selectedTent.id || '', checkin, checkout, guests, requests, price: selectedTent.price }),
     });
     if (!res.ok) { const err = await res.json(); showToast('⚠️ Booking failed: ' + err.error); return; }
     const booking = await res.json();
     closeModal('booking-modal');
     setTimeout(() => {
-      document.getElementById('success-message').textContent = `Hi ${fname} ${lname}! Your ${selectedRoom.name} is booked from ${formatDate(checkin)} to ${formatDate(checkout)}.`;
+      document.getElementById('success-message').textContent = `Hi ${fname} ${lname}! Your ${selectedTent.name} is booked from ${formatDate(checkin)} to ${formatDate(checkout)}.`;
       document.getElementById('booking-ref').textContent = booking.ref;
       openModal('success-modal');
       document.getElementById('booking-form').reset();
@@ -168,7 +219,7 @@ const campsiteData = {
     description: 'Nestled in the Himalayan foothills above Old Manali, Alpine Base Camp offers an authentic canvas-tent camping experience under a starlit sky. Surrounded by towering pine forests and snow-capped peaks, this is the perfect escape for travellers seeking raw mountain beauty.',
     included: ['Canvas tent with sleeping bags & pillows', 'Bonfire every evening', 'Breakfast + Dinner (Himachali cuisine)', 'Guided nature walk (2 hrs)', 'Free parking', 'First-aid kit on site'],
     activities: ['Mountain Trekking', 'Paragliding', 'Snow Activities', 'Solang Valley Day Trip', 'Rohtang Pass Visit', 'River Rafting', 'Night Sky Photography'],
-    facilities: [{ icon: 'fa-toilet', label: 'Shared Washroom' }, { icon: 'fa-fire', label: 'Bonfire Nightly' }, { icon: 'fa-sun', label: 'Solar Lighting' }, { icon: 'fa-kit-medical', label: 'First Aid' }, { icon: 'fa-car', label: 'Free Parking' }, { icon: 'fa-bowl-food', label: 'Meals Included' }],
+    facilities: [{ icon: 'fa-toilet', label: 'Shared Washtent' }, { icon: 'fa-fire', label: 'Bonfire Nightly' }, { icon: 'fa-sun', label: 'Solar Lighting' }, { icon: 'fa-kit-medical', label: 'First Aid' }, { icon: 'fa-car', label: 'Free Parking' }, { icon: 'fa-bowl-food', label: 'Meals Included' }],
     weather: 'Daytime: 10–22°C · Nights: −2 to 8°C. Carry warm layers, fleece jacket & a windcheater year-round.',
     tips: ['Carry warm clothes even in May–June', 'Avoid heavy monsoon (Jul–Aug)', 'Stay hydrated at altitude', 'Carry SPF 50+ sunscreen & lip balm'],
     cancelPolicy: 'Free cancellation up to 48 hours before check-in. 50% refund within 24 hours.',
@@ -182,7 +233,7 @@ const campsiteData = {
     description: 'Perched on the sandy banks of the sacred Ganga in Shivpuri, the Riverside Adventure Camp is a paradise for adrenaline seekers and spiritual travellers alike. Fall asleep to the rush of the river, wake to misty Himalayan mornings.',
     included: ['Deluxe dome tent with beds & bedding', 'All 3 meals (breakfast, lunch, dinner)', 'Bonfire with music every night', '16 km Grade 3–4 rafting trip', 'Yoga & meditation session (morning)', 'Welcome drink & free parking'],
     activities: ['White Water Rafting', 'Bungee Jumping', 'Zip-lining', 'Cliff Jumping', 'Kayaking', 'Yoga & Meditation', 'Temple Visits', 'Beach Volleyball'],
-    facilities: [{ icon: 'fa-toilet', label: 'Shared Washroom' }, { icon: 'fa-droplet', label: 'Hot Water' }, { icon: 'fa-fire', label: 'Bonfire Nightly' }, { icon: 'fa-wifi', label: 'Basic WiFi' }, { icon: 'fa-car', label: 'Parking' }, { icon: 'fa-bowl-food', label: 'All Meals' }],
+    facilities: [{ icon: 'fa-toilet', label: 'Shared Washtent' }, { icon: 'fa-droplet', label: 'Hot Water' }, { icon: 'fa-fire', label: 'Bonfire Nightly' }, { icon: 'fa-wifi', label: 'Basic WiFi' }, { icon: 'fa-car', label: 'Parking' }, { icon: 'fa-bowl-food', label: 'All Meals' }],
     weather: 'Daytime: 15–30°C · Nights: 8–18°C. Lightweight clothes + one warm layer for evenings.',
     tips: ['Avoid Jul–Sep – rafting closed during monsoon', 'Carry quick-dry clothes for rafting', 'Book rafting slots in advance on weekends', 'Keep valuables in waterproof bags'],
     cancelPolicy: 'Free cancellation up to 72 hours before check-in. No refund after that.',
@@ -196,7 +247,7 @@ const campsiteData = {
     description: 'At 3,800 metres above sea level in the remote Spiti Valley, the Himalayan High Camp is one of the most extraordinary camping experiences in all of Asia. The silence is absolute, the skies are the clearest in India.',
     included: ['Insulated heated tent with thick quilts', 'All 3 meals (local Spitian dishes)', 'Bonfire & stargazing session', 'Guided monastery visit (Key/Dhankar)', 'Emergency oxygen cylinder', 'Altitude acclimatisation briefing'],
     activities: ['Stargazing', 'Key Monastery Visit', 'Pin Valley Trek', 'Chandratal Lake Day Trip', 'Photography Walks', 'Fossil Hunting', 'Dhankar Monastery', 'Village Homestay Walk'],
-    facilities: [{ icon: 'fa-temperature-arrow-up', label: 'Heated Tent' }, { icon: 'fa-toilet', label: 'Attached Washroom' }, { icon: 'fa-sun', label: 'Solar Power' }, { icon: 'fa-kit-medical', label: 'O₂ Cylinder' }, { icon: 'fa-fire', label: 'Bonfire' }, { icon: 'fa-bowl-food', label: 'All Meals' }],
+    facilities: [{ icon: 'fa-temperature-arrow-up', label: 'Heated Tent' }, { icon: 'fa-toilet', label: 'Attached Washtent' }, { icon: 'fa-sun', label: 'Solar Power' }, { icon: 'fa-kit-medical', label: 'O₂ Cylinder' }, { icon: 'fa-fire', label: 'Bonfire' }, { icon: 'fa-bowl-food', label: 'All Meals' }],
     weather: 'Daytime: 5–20°C · Nights: −5 to 2°C. Heavy woolens, thermals, and quality sleeping bag are essential.',
     tips: ['Acclimatise in Kaza for 1 day before camping', 'No alcohol at high altitude', 'Carry prescription medicines & Diamox', 'Only accessible Jun–Sep — road closes in winter'],
     cancelPolicy: 'Free cancellation up to 5 days before check-in. 25% refund within 5 days.',
@@ -210,7 +261,7 @@ const campsiteData = {
     description: 'Deep inside the misty coffee and spice plantations of Coorg — the Scotland of India — the Forest Canopy Tent sits under an ancient canopy of silver oak and coffee trees.',
     included: ['Dome tent with sleeping bags', 'Breakfast (filter coffee + South Indian)', 'Evening bonfire', 'Guided coffee plantation tour', 'Bird watching walk (morning)', 'Free parking'],
     activities: ['Coffee Plantation Tour', 'Waterfall Trek (Abbey/Iruppu)', 'Bird Watching', 'Nature Photography', 'Zip-lining', 'Coorg River Rafting', 'Namdroling Monastery', 'Spice Garden Walk'],
-    facilities: [{ icon: 'fa-toilet', label: 'Shared Washroom' }, { icon: 'fa-droplet', label: 'Hot Water' }, { icon: 'fa-fire', label: 'Bonfire' }, { icon: 'fa-leaf', label: 'Nature Trails' }, { icon: 'fa-car', label: 'Parking' }, { icon: 'fa-mug-hot', label: 'Fresh Coffee' }],
+    facilities: [{ icon: 'fa-toilet', label: 'Shared Washtent' }, { icon: 'fa-droplet', label: 'Hot Water' }, { icon: 'fa-fire', label: 'Bonfire' }, { icon: 'fa-leaf', label: 'Nature Trails' }, { icon: 'fa-car', label: 'Parking' }, { icon: 'fa-mug-hot', label: 'Fresh Coffee' }],
     weather: 'Daytime: 15–28°C · Nights: 10–18°C. Light woolens for evenings. Heavy rains June–September.',
     tips: ['Best visited Oct–Feb for clear skies', 'Carry mosquito repellent', 'Stay off forest trails during monsoon', 'Try local Kodava pork curry!'],
     cancelPolicy: 'Free cancellation up to 48 hours before check-in.',
@@ -222,9 +273,9 @@ const campsiteData = {
     nearestCity: 'Ramnagar (10 km)', rating: 4.9, reviews: 411,
     image: 'https://images.unsplash.com/photo-1525811902-f2342640856e?w=900',
     description: 'The Jungle Glamping Suite at Jim Corbett National Park — India\'s oldest tiger reserve — is where ultimate luxury meets raw wilderness.',
-    included: ['Luxury canvas suite with king bed & AC', 'All 3 meals (multi-cuisine)', 'Jeep safari into Corbett (1 morning)', 'Private deck with jungle views', 'Butler & room service', 'Bonfire + cultural evening', 'Welcome fruit basket'],
+    included: ['Luxury canvas suite with king bed & AC', 'All 3 meals (multi-cuisine)', 'Jeep safari into Corbett (1 morning)', 'Private deck with jungle views', 'Butler & tent service', 'Bonfire + cultural evening', 'Welcome fruit basket'],
     activities: ['Jeep Safari (Tiger Zone)', 'Elephant Safari', 'Bird Watching (600+ species)', 'River Walk', 'Corbett Museum Visit', 'Night Jungle Walk', 'Fishing', 'Nature Photography'],
-    facilities: [{ icon: 'fa-snowflake', label: 'Air Conditioning' }, { icon: 'fa-toilet', label: 'Attached Washroom' }, { icon: 'fa-wifi', label: 'High-Speed WiFi' }, { icon: 'fa-bell-concierge', label: 'Butler Service' }, { icon: 'fa-fire', label: 'Private Bonfire' }, { icon: 'fa-car', label: 'Parking + Pickup' }],
+    facilities: [{ icon: 'fa-snowflake', label: 'Air Conditioning' }, { icon: 'fa-toilet', label: 'Attached Washtent' }, { icon: 'fa-wifi', label: 'High-Speed WiFi' }, { icon: 'fa-bell-concierge', label: 'Butler Service' }, { icon: 'fa-fire', label: 'Private Bonfire' }, { icon: 'fa-car', label: 'Parking + Pickup' }],
     weather: 'Daytime: 20–38°C · Nights: 10–22°C. Light cotton clothes + full-sleeve shirts against insects.',
     tips: ['Book jeep safari slots 60 days in advance', 'Carry binoculars for wildlife spotting', 'Do NOT approach or feed any wildlife', 'Park closed Jul 15 – Oct 15 annually'],
     cancelPolicy: 'Free cancellation up to 7 days before check-in. 50% refund within 7 days.',
@@ -238,7 +289,7 @@ const campsiteData = {
     description: 'In the golden heart of the Thar Desert at the iconic Sam Sand Dunes, the Desert Star Camp offers an unforgettable Rajasthani night under a canopy of a billion stars.',
     included: ['Traditional Bedouin tent with decorated interiors', 'Camel ride at sunset', 'Cultural folk music & dance evening', 'Rajasthani dinner thali + breakfast', 'Sunrise dune walk', 'Welcome masala chai & snacks'],
     activities: ['Camel Safari', 'Dune Bashing (4×4)', 'Sunrise Photography', 'Folk Music Evening', 'Stargazing', 'ATV Quad Biking', 'Jaisalmer Fort Visit', 'Village Culture Walk'],
-    facilities: [{ icon: 'fa-wind', label: 'Desert Cooler' }, { icon: 'fa-toilet', label: 'Attached Washroom' }, { icon: 'fa-fire', label: 'Campfire' }, { icon: 'fa-music', label: 'Folk Evenings' }, { icon: 'fa-car', label: 'Pickup from City' }, { icon: 'fa-bowl-food', label: 'Meals Included' }],
+    facilities: [{ icon: 'fa-wind', label: 'Desert Cooler' }, { icon: 'fa-toilet', label: 'Attached Washtent' }, { icon: 'fa-fire', label: 'Campfire' }, { icon: 'fa-music', label: 'Folk Evenings' }, { icon: 'fa-car', label: 'Pickup from City' }, { icon: 'fa-bowl-food', label: 'Meals Included' }],
     weather: 'Oct–Mar: Daytime 15–28°C · Nights 4–12°C. Carry a warm shawl/jacket — nights are cold!',
     tips: ['Avoid Apr–Sep (extreme heat 45°C+)', 'Carry sunglasses & scarf for sand', 'Nights are very cold Oct–Feb, pack warm', 'Bargain politely at local market in Jaisalmer'],
     cancelPolicy: 'Free cancellation up to 48 hours before check-in. Full charge within 24 hours.',
@@ -287,7 +338,7 @@ function viewDetails(id) {
     </div>
     <div class="details-book-bar">
       <div class="details-book-price"><span>${inr(c.price)}</span> / night<div style="font-size:0.73rem;color:#aaa;margin-top:2px">+ 18% GST &nbsp;·&nbsp; Incl. meals & activities</div></div>
-      <button class="btn-details-book" onclick="closeModal('details-modal'); setTimeout(() => bookRoom('${c.name}', ${c.price}, '${c.type}'), 300)"><i class="fa-solid fa-campground"></i> Book This Camp</button>
+      <button class="btn-details-book" onclick="closeModal('details-modal'); setTimeout(() => bookTent('${c.name}', ${c.price}, '${c.type}'), 300)"><i class="fa-solid fa-campground"></i> Book This Camp</button>
     </div>
   `;
   openModal('details-modal');
@@ -398,42 +449,44 @@ async function renderAdminCampsites() {
     apiCamps = Object.entries(campsiteData).map(([id, c]) => ({ ...c, id }));
   }
   if (!apiCamps || !apiCamps.length) return;
-  const grid = document.getElementById('rooms-grid');
+  const grid = document.getElementById('tents-grid');
   apiCamps.forEach((c, idx) => {
-    if (document.querySelector(`.room-card[data-id="${c.id}"]`)) return;
+    if (document.querySelector(`.tent-card[data-id="${c.id}"]`)) return;
     const base = campsiteData[c.id] || {};
     campsiteData[c.id] = { ...base, ...c };
     const type      = (c.type || 'Basic').toLowerCase();
     const badgeClass = TYPE_BADGE[c.type] || '';
     const inr        = n => '\u20B9' + Number(n).toLocaleString('en-IN');
-    const locShort   = c.location ? c.location.split(',')[0] : '';
-    const stateShort = c.state    ? c.state.split(' ').slice(-1)[0] : '';
+    const locStr     = typeof c.location === 'object' ? (c.location.address || c.location.city || '') : (c.location || '');
+    const locShort   = locStr ? locStr.split(',')[0].trim() : '';
+    const stateStr   = typeof c.location === 'object' ? (c.location.state || c.state || '') : (c.state || '');
+    const stateShort = stateStr ? stateStr.split(' ').slice(-1)[0] : '';
     const locLabel   = [locShort, stateShort].filter(Boolean).join(', ');
     const card = document.createElement('div');
-    card.className = 'room-card';
+    card.className = 'tent-card';
     card.dataset.type  = type;
     card.dataset.id    = c.id;
     card.dataset.admin = 'true';
     card.style.animationDelay = `${idx * 0.1}s`;
     card.innerHTML = `
-      <div class="room-img" style="background-image:url('${c.image || ''}')" onclick="window.location.href='/camps/${c.id}'">
+      <div class="tent-img" style="background-image:url('${c.image || ''}')" onclick="window.location.href='/camps/${c.id}'">
         <span class="badge ${badgeClass}">${c.type || 'Basic'}</span>
         ${locLabel ? `<span class="location-tag"><i class="fa-solid fa-location-dot"></i> ${locLabel}</span>` : ''}
         <div class="img-view-btn"><i class="fa-solid fa-eye"></i> View Details</div>
       </div>
-      <div class="room-body">
+      <div class="tent-body">
         <h3>${c.name}</h3>
-        <p class="room-desc">${c.description ? c.description.substring(0, 110) + (c.description.length > 110 ? '…' : '') : ''}</p>
-        <div class="room-features">
+        <p class="tent-desc">${c.description ? c.description.substring(0, 110) + (c.description.length > 110 ? '…' : '') : ''}</p>
+        <div class="tent-features">
           <span><i class="fa-solid fa-campground"></i> ${c.type || 'Tent'}</span>
           ${c.area     ? `<span><i class="fa-solid fa-maximize"></i> ${c.area}</span>` : ''}
           ${c.capacity ? `<span><i class="fa-solid fa-user"></i> ${c.capacity}</span>` : ''}
         </div>
-        <div class="room-footer">
+        <div class="tent-footer">
           <div class="price"><span>${inr(c.price)}</span> / night</div>
           <div class="card-actions">
             <button class="btn-details" onclick="window.location.href='/camps/${c.id}'"><i class="fa-solid fa-circle-info"></i> Details</button>
-            <button class="btn-book" onclick="bookRoom('${c.name.replace(/'/g, "\\'")}', ${c.price}, '${c.type}')">Book Now</button>
+            <button class="btn-book" onclick="bookTent('${c.name.replace(/'/g, "\\'")}', ${c.price}, '${c.type}')">Book Now</button>
           </div>
         </div>
       </div>
